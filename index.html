@@ -1,105 +1,780 @@
-<header>
-<!-- nova_logo_novacore_pulse.svg -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" width="1400" height="600" role="img" aria-label="NovaCore animated logo">
-  <title>NovaCore — animated logo (pulsing ring)</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NovaCore · Android apps</title>
+<meta name="description" content="NovaCore: small Android apps that make the invisible visible. Live lightning, satellites, the night sky, mobile coverage, offline chat and a piano that listens. Free APK downloads.">
+<meta name="theme-color" content="#03070D">
+<meta property="og:title" content="NovaCore · Android apps">
+<meta property="og:description" content="Small Android apps that make the invisible visible. Free APK downloads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.luk45.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{
+  /* surfaces */
+  --well:#020B14; --bg:#03070D; --panel:#050D17; --field:#07172A; --fieldhi:#0B223A;
+  /* lines */
+  --grid:#0A2338; --line:#0D3352; --line-bright:#15507C;
+  /* text */
+  --white:#FFFFFF; --text:#C4F4FF; --text2:#6FAFD6; --dim:#3C86B3; --muted:#285A7A; --faint:#2E6A92;
+  /* light */
+  --cyan:#14E3FF; --cyan-soft:#7FF3FF; --blue:#0A7CFF; --blue-text:#4AA8FF;
+  /* status */
+  --green:#3DFFB0; --amber:#FFB547; --red:#FF3B5C;
+  /* text sitting straight on the living sky; JS brightens it with daylight */
+  --on-sky:#3C86B3;
+  /* motion */
+  --arrive:cubic-bezier(.05,.7,.1,1); --leave:cubic-bezier(.3,0,.8,.15);
+  --short:160ms; --medium:300ms; --long:420ms;
+  /* type */
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(20,227,255,.25);color:var(--white)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* ───────── the living backdrop (§2.8) ───────── */
+.sky{position:fixed;inset:0;z-index:-3;
+  background:linear-gradient(180deg,var(--sky-top,#03070D) 0%,var(--sky-mid,#03070D) 45%,var(--sky-bot,#03070D) 100%)}
+.mood{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(circle 105vw at 50% 16vh,var(--mood,rgba(7,71,146,.26)),transparent 70%)}
+.gridtex{position:absolute;left:0;right:0;top:0;height:100vh;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:36px 36px;background-position:center top;
+  -webkit-mask-image:linear-gradient(#000,transparent 50%);mask-image:linear-gradient(#000,transparent 50%)}
+
+/* ───────── top bar (glass capsule) ───────── */
+.topbar{position:sticky;top:8px;z-index:20;margin:8px 12px 0;}
+.topbar-in{max-width:1120px;margin:0 auto;height:56px;display:flex;align-items:center;gap:12px;padding:0 10px 0 14px;
+  background:rgba(5,13,23,.9);border:1px solid var(--line);border-radius:18px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{width:22px;height:22px;flex:none}
+.wordmark{font:700 15px/1 var(--mono);letter-spacing:2px;color:var(--cyan);white-space:nowrap}
+.status{display:flex;align-items:center;gap:6px;font:11px/1 var(--mono);color:var(--dim);margin-top:5px;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+.topnav{margin-left:auto;display:flex;gap:4px}
+.topnav a{font:500 14px/1 var(--sans);color:var(--text);padding:12px 14px;border-radius:999px;transition:background var(--short)}
+.topnav a:hover{background:var(--field)}
+
+/* ───────── buttons (NovaButton) ───────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px/1 var(--sans);
+  padding:13px 20px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--text);
+  cursor:pointer;transition:background var(--short),border-color var(--short),box-shadow var(--medium),color var(--short);-webkit-tap-highlight-color:rgba(20,227,255,.2)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.btn.primary:hover{box-shadow:0 0 22px rgba(20,227,255,.4)}
+.btn.primary:active{background:var(--cyan-soft)}
+.btn.secondary{background:var(--field);border-color:var(--cyan);color:var(--cyan)}
+.btn.secondary:hover{background:rgba(20,227,255,.12);box-shadow:0 0 18px rgba(20,227,255,.22)}
+.btn.secondary:active{background:rgba(20,227,255,.2)}
+.btn.quiet:hover{border-color:var(--line-bright)}
+.btn.small{font-size:13px;padding:9px 14px;min-height:40px}
+.btn[aria-expanded="true"]{background:var(--fieldhi);border-color:rgba(20,227,255,.6);color:var(--cyan)}
+
+/* ───────── hero ───────── */
+.hero{position:relative;padding:28px 16px 72px;text-align:center}
+.traces{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.orb{position:relative;width:min(340px,78vw);margin:0 auto -6px}
+.orb svg{display:block;width:100%;height:auto}
+.orb .bloom{animation:breathe 4200ms ease-in-out infinite alternate}
+.orb .rim-halo{animation:breathe-rim 4200ms ease-in-out infinite alternate}
+.orb .core{animation:core 4200ms ease-in-out infinite alternate}
+.orb .drift{animation:drift 28s linear infinite}
+@keyframes breathe{from{opacity:.10}to{opacity:.17}}
+@keyframes breathe-rim{from{opacity:.08}to{opacity:.16}}
+@keyframes core{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes drift{to{transform:rotate(360deg)}}
+.hero-mark{font:700 clamp(20px,2.6vw,26px)/1 var(--mono);letter-spacing:.14em;color:var(--cyan);
+  text-shadow:0 0 24px rgba(20,227,255,.55);margin:0 0 22px;white-space:pre}
+.hero h1{font:300 clamp(30px,5vw,52px)/1.12 var(--sans);letter-spacing:-.01em;color:var(--text);margin:0 auto;max-width:15em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--white)}
+.hero .sub{font-size:clamp(15px,1.6vw,17px);line-height:1.6;color:var(--on-sky);max-width:38em;margin:20px auto 0;text-wrap:pretty}
+.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.hero .cta .btn{min-height:52px;padding:0 26px;font-size:15px}
+.hero .status{justify-content:center;margin-top:26px;color:var(--on-sky)}
+
+/* ───────── sections ───────── */
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+section.block{padding:26px 0 56px}
+.section{font:500 12px/1 var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin:0 0 12px}
+.block h2{font:300 clamp(24px,3vw,32px)/1.2 var(--sans);color:var(--text);margin:0 0 8px}
+.block .intro{color:var(--on-sky);font-size:15px;line-height:1.55;max-width:44em;margin:0 0 26px}
+
+/* ───────── app cards (lead-dot cards on the living sky) ───────── */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.app{position:relative;display:flex;flex-direction:column;padding:20px 20px 18px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(11,34,58,.45),rgba(5,13,23,0) 220px),rgba(5,13,23,.88);
+  border:1px solid var(--line);transition:border-color var(--short)}
+.app:hover{border-color:var(--line-bright)}
+.app-head{display:flex;align-items:center;gap:14px}
+.logo{width:60px;height:60px;border-radius:15px;overflow:hidden;flex:none;display:block;box-shadow:inset 0 0 0 1px rgba(13,51,82,.8)}
+.logo svg{display:block;width:100%;height:100%}
+.app h3{font:600 20px/1.15 var(--sans);color:var(--white);margin:0}
+.app .meta{font:11px/1.3 var(--mono);color:var(--dim);margin-top:6px}
+.tags{margin-left:auto;align-self:flex-start;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font:700 9px/1 var(--mono);letter-spacing:1px;text-transform:uppercase;padding:5px 7px;border-radius:6px;
+  color:var(--cyan);border:1px solid rgba(20,227,255,.7)}
+.tag.amber{color:var(--amber);border-color:rgba(255,181,71,.7);background:rgba(255,181,71,.08)}
+.lead{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.3px;color:var(--dim);margin:18px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lead::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);flex:none}
+.desc{font-size:14px;line-height:1.55;color:var(--text2);margin:12px 0 0}
+.feats{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.feats li{position:relative;padding-left:18px;font-size:14px;line-height:1.45;color:var(--text)}
+.feats li::before{content:"";position:absolute;left:3px;top:.6em;width:5px;height:5px;border-radius:50%;
+  border:1px solid var(--cyan);opacity:.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:20px}
+.actions .btn.secondary{flex:1 1 auto}
+.specs{margin:14px 0 0;padding:14px;border-radius:12px;background:var(--well);border:1px solid var(--grid);
+  display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font:12px/1.45 var(--mono)}
+.specs[hidden]{display:none}
+.specs dt{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding-top:1px}
+.specs dd{margin:0;color:var(--dim);overflow-wrap:anywhere}
+.specs dd b{color:var(--text);font-weight:400}
+.copy{font:600 11px/1 var(--sans);color:var(--cyan);background:none;border:0;padding:4px 0 0;cursor:pointer;display:block}
+.copy:hover{text-decoration:underline}
+
+/* the eighth tile: points new people to the install steps */
+.app.help{justify-content:center;align-items:flex-start;background:rgba(5,13,23,.6);border-style:dashed}
+.app.help h3{font:300 24px/1.2 var(--sans);color:var(--text);margin:14px 0 6px}
+.app.help p{color:var(--text2);font-size:14px;line-height:1.55;margin:0 0 18px;max-width:30em}
+
+/* ───────── install steps (detail tiles) ───────── */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.step{background:rgba(5,13,23,.88);border:1px solid var(--line);border-radius:20px;padding:16px 16px 18px;min-height:104px}
+.step .n{font:300 34px/1 var(--sans);color:var(--cyan)}
+.step .cap{font:500 11px/1 var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);margin:12px 0 8px}
+.step p{margin:0;font-size:14px;line-height:1.55;color:var(--text2)}
+.step p b{color:var(--text);font-weight:600}
+.notice{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:12px;
+  background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.35);color:var(--text2);font-size:14px;line-height:1.55}
+.notice svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--amber)}
+.notice b{color:var(--text);font-weight:600}
+
+/* ───────── footer ───────── */
+footer{border-top:1px solid var(--grid);padding:28px 0 calc(36px + env(safe-area-inset-bottom));margin-top:20px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.foot .brand .wordmark{font-size:13px}
+.credits{font:12px/1.6 var(--mono);color:var(--faint);max-width:44em}
+.credits a:hover{color:var(--dim)}
+
+/* ───────── arrival ───────── */
+.js .reveal{opacity:0;transform:translateY(16px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity var(--long) var(--arrive),transform var(--long) var(--arrive)}
+
+/* ───────── intro: 0.7 s total ─────────
+   0–420 ms  the ring draws itself and the core lights (Arrive easing)
+   420–700 ms the veil dissolves as the hero rises into place */
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);pointer-events:none;
+  animation:intro-out 280ms var(--leave) 420ms forwards}
+.splash svg{width:132px;height:132px;overflow:visible;animation:intro-mark 280ms var(--leave) 420ms forwards}
+.splash .i-ring{stroke-dasharray:252;stroke-dashoffset:252;transform:rotate(-90deg);
+  animation:intro-draw 380ms var(--arrive) 20ms forwards}
+.splash .i-halo{opacity:0;animation:intro-fade 300ms var(--arrive) 160ms forwards}
+.splash .i-core{transform:scale(0);animation:intro-core 320ms var(--arrive) 120ms forwards}
+@keyframes intro-draw{to{stroke-dashoffset:0}}
+@keyframes intro-fade{to{opacity:1}}
+@keyframes intro-core{to{transform:scale(1)}}
+@keyframes intro-mark{to{transform:scale(1.5);opacity:0}}
+@keyframes intro-out{to{opacity:0;visibility:hidden}}
+.hero > :not(.traces){animation:rise 280ms var(--arrive) 420ms both}
+.hero > .traces{animation:intro-fade 280ms linear 420ms both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (max-width:640px){
+  .topbar .status{display:none}
+  .topnav a{padding:12px 10px}
+  .hero{padding-top:16px}
+  .app{padding:18px 16px 16px}
+  .tags{display:none}
+}
+@media (max-width:380px){ .wordmark{letter-spacing:1px} .topnav a:last-child{display:none} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .orb *{animation:none!important}
+  .splash{display:none}
+  .hero > *{animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="splash" aria-hidden="true">
+  <svg viewBox="-60 -60 120 120">
+    <defs>
+      <radialGradient id="intro-core"><stop offset="0" stop-color="#BAFCFF"/><stop offset=".45" stop-color="#14E3FF"/><stop offset="1" stop-color="#0A7CFF" stop-opacity=".85"/></radialGradient>
+      <radialGradient id="intro-bloom"><stop offset="0" stop-color="#14E3FF" stop-opacity=".22"/><stop offset="1" stop-color="#14E3FF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g class="i-halo">
+      <circle r="62" fill="url(#intro-bloom)"/>
+      <circle r="40" fill="none" stroke="#14E3FF" stroke-opacity=".16" stroke-width="9"/>
+    </g>
+    <circle class="i-ring" r="40" fill="none" stroke="#14E3FF" stroke-width="2.4" stroke-linecap="round"/>
+    <g class="i-core">
+      <circle r="21" fill="url(#intro-core)"/>
+      <circle r="9" fill="#021A2B"/>
+      <circle r="5" fill="#BAFCFF"/>
+    </g>
+  </svg>
+</div>
+
+<div class="sky" aria-hidden="true"></div>
+<div class="mood" aria-hidden="true"></div>
+
+<!-- App logos, translated from each app's adaptive-icon vectors (mk2 §10) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- pulsing glow filter -->
-    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="0" result="blur">
-        <!-- animate blur to create glow pulse -->
-        <animate attributeName="stdDeviation" dur="2.2s" values="0;12;0" repeatCount="indefinite" />
-      </feGaussianBlur>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <!-- core gradient -->
-    <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#bafcff" stop-opacity="1"/>
-      <stop offset="40%" stop-color="#00e5ff" stop-opacity="0.98"/>
-      <stop offset="100%" stop-color="#0078ff" stop-opacity="0.86"/>
+    <radialGradient id="lbg" cx="54" cy="54" r="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A2B47"/><stop offset="1" stop-color="#03070D"/>
     </radialGradient>
-
-    <linearGradient id="ringGrad" x1="0%" x2="100%">
-      <stop offset="0%" stop-color="#00e5ff"/>
-      <stop offset="100%" stop-color="#0088ff"/>
-    </linearGradient>
+    <radialGradient id="ns1" cx="54" cy="54" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset=".55" stop-color="#5CC8FF" stop-opacity=".4"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ns2" cx="49" cy="48" r="19.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9BE2FF"/><stop offset=".35" stop-color="#4FB3FF"/><stop offset=".75" stop-color="#1D5FBF"/><stop offset="1" stop-color="#0B2A5C"/>
+    </radialGradient>
+    <radialGradient id="ns3" cx="63" cy="64" r="18.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#02040A" stop-opacity=".7"/><stop offset=".55" stop-color="#02040A" stop-opacity=".25"/><stop offset="1" stop-color="#02040A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ns4" cx="75.35" cy="50.36" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".67"/><stop offset=".4" stop-color="#5CC8FF" stop-opacity=".25"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreg" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#E8FEFF"/><stop offset=".4" stop-color="#7FF3FF"/><stop offset=".75" stop-color="#14E3FF"/><stop offset="1" stop-color="#0A7CFF" stop-opacity=".9"/>
+    </radialGradient>
   </defs>
 
-  <!-- transparent background -->
-  <rect width="1400" height="600" fill="#031025"/>
+  <symbol id="i-novastrike" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="32" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="1.6"/>
+    <circle cx="54" cy="54" r="24" fill="none" stroke="#14E3FF" stroke-opacity=".4" stroke-width="1.8"/>
+    <path transform="translate(33 33) scale(1.75)" fill="#14E3FF" d="M7,2v11h3v9l7,-12h-4l4,-8z"/>
+  </symbol>
 
-  <!-- emblem (left) -->
-  <g transform="translate(260,300)">
-    <!-- subtle outer halo and circuitry (static) -->
-    <g opacity="0.12">
-      <circle cx="0" cy="0" r="185" fill="none" stroke="url(#ringGrad)" stroke-width="2.2" stroke-linecap="round" />
-      <circle cx="0" cy="0" r="125" fill="none" stroke="#002a6b" stroke-width="1.6" />
+  <symbol id="i-novasat" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="24" fill="url(#ns1)"/>
+    <path d="M78.02,42.8 A26.5,9.3 -25 0 0 29.98,65.2" fill="none" stroke="#FFC94D" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="54" cy="54" r="15" fill="url(#ns2)"/>
+    <circle cx="54" cy="54" r="15" fill="url(#ns3)"/>
+    <circle cx="54" cy="54" r="14.6" fill="none" stroke="#5CC8FF" stroke-opacity=".55" stroke-width=".9"/>
+    <path d="M29.98,65.2 A26.5,9.3 -25 0 0 78.02,42.8" fill="none" stroke="#FFC94D" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="29.98" cy="65.2" r="2.8" fill="#020610"/><circle cx="29.98" cy="65.2" r="2" fill="#2EE59D"/>
+    <circle cx="78.02" cy="42.8" r="2.8" fill="#020610"/><circle cx="78.02" cy="42.8" r="2" fill="#FF7A45"/>
+    <circle cx="75.35" cy="50.36" r="6" fill="url(#ns4)"/>
+    <circle cx="75.35" cy="50.36" r="3.3" fill="none" stroke="#FFFFFF" stroke-opacity=".95" stroke-width="1"/>
+    <circle cx="75.35" cy="50.36" r="1.45" fill="#FFFFFF"/>
+  </symbol>
+
+  <symbol id="i-novaloc" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <path fill="#C4F4FF" fill-rule="evenodd" d="M54,64.75L47.556,55.991A8,8 0 1,1 60.444,55.991Z M50.8,51.25a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0"/>
+    <circle cx="70.62" cy="37.38" r="7" fill="#14E3FF" fill-opacity=".4"/>
+    <circle cx="70.62" cy="37.38" r="3" fill="#FFFFFF"/>
+  </symbol>
+
+  <symbol id="i-novascope" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <path fill="#C4F4FF" d="M54,42.5Q55.7,52.3 65.5,54Q55.7,55.7 54,65.5Q52.3,55.7 42.5,54Q52.3,52.3 54,42.5Z"/>
+    <circle cx="70.62" cy="37.38" r="7" fill="#14E3FF" fill-opacity=".4"/>
+    <circle cx="70.62" cy="37.38" r="3" fill="#FFFFFF"/>
+  </symbol>
+
+  <symbol id="i-novakeys" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="30" fill="none" stroke="#14E3FF" stroke-opacity=".08" stroke-width="14"/>
+    <circle cx="54" cy="54" r="30" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="6"/>
+    <circle cx="54" cy="54" r="30" fill="none" stroke="#14E3FF" stroke-width="2.4"/>
+    <path fill="#E4EEF2" d="M39,40 h9 v24 a2,2 0 0,1 -2,2 h-5 a2,2 0 0,1 -2,-2 z"/>
+    <path fill="#E4EEF2" d="M49.5,40 h9 v24 a2,2 0 0,1 -2,2 h-5 a2,2 0 0,1 -2,-2 z"/>
+    <path fill="#7FF3FF" d="M60,40 h9 v24 a2,2 0 0,1 -2,2 h-5 a2,2 0 0,1 -2,-2 z"/>
+    <path fill="#03070D" d="M45,40 h7.5 v13 a1.5,1.5 0 0,1 -1.5,1.5 h-4.5 a1.5,1.5 0 0,1 -1.5,-1.5 z"/>
+    <path fill="#03070D" d="M55.5,40 h7.5 v13 a1.5,1.5 0 0,1 -1.5,1.5 h-4.5 a1.5,1.5 0 0,1 -1.5,-1.5 z"/>
+  </symbol>
+
+  <symbol id="i-novacell" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="24" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="24" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <ellipse cx="54" cy="68.6" rx="7" ry="1.8" fill="none" stroke="#14E3FF" stroke-opacity=".45" stroke-width=".8"/>
+    <path d="M54,67L46,58.56A11,11 0,1 1,62,58.56Z" fill="none" stroke="#C4F4FF" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect x="48.2" y="52.5" width="2" height="2" fill="#0A7CFF"/>
+    <rect x="51.4" y="51" width="2" height="3.5" fill="#4AA8FF"/>
+    <rect x="54.6" y="49.5" width="2" height="5" fill="#14E3FF"/>
+    <rect x="57.8" y="48" width="2" height="6.5" fill="#7FF3FF"/>
+  </symbol>
+
+  <symbol id="i-novachat" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="27" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="6"/>
+    <circle cx="54" cy="54" r="27" fill="none" stroke="#14E3FF" stroke-width="2.2"/>
+    <g transform="translate(54 54) rotate(-12) scale(1.6) translate(-12 -12)">
+      <path fill="#7FF3FF" fill-opacity=".4" d="M12,11L10,8.5L11.3,8.5L14.5,11Z"/>
+      <path fill="#C4F4FF" d="M3,10.8L19.5,10.8Q22.5,11.2 22.5,12Q22.5,12.8 19.5,13.2L3,13.2Z M3,11.2L4.2,6.5L6.2,6.5L8,11.2Z M3.5,12.5L2.2,14.8L3.5,14.8L6,12.5Z M11,12.5L8,17.5L10,17.5L15,12.5Z"/>
     </g>
+  </symbol>
 
-    <g stroke="#00cfff" stroke-opacity="0.92" stroke-linecap="round" stroke-width="3" fill="none" opacity="0.95">
-      <path d="M -170 -40 L -95 -40 L -60 -8" stroke-width="2.2"/>
-      <path d="M -160 60 L -95 60 L -62 34" stroke-width="2.2"/>
-      <path d="M -24 -180 L -12 -108 L 0 -64" stroke-width="1.8"/>
-      <path d="M 48 -160 L 24 -100 L 12 -64" stroke-width="1.8"/>
-      <path d="M 170 -24 L 95 -24 L 64 -6" stroke-width="2.2"/>
-      <path d="M 170 48 L 95 48 L 68 28" stroke-width="2.2"/>
-    </g>
-
-    <!-- pulsing group: scale + ring radius animate -->
-    <g filter="url(#glow)" transform="translate(0,0)">
-      <!-- subtle group scale pulse -->
-      <animateTransform attributeName="transform"
-                        attributeType="XML"
-                        type="scale"
-                        values="1;1.045;1"
-                        dur="2.2s"
-                        repeatCount="indefinite"/>
-      <!-- inner core (fills) -->
-      <circle cx="0" cy="0" r="66" fill="url(#coreGrad)">
-        <!-- slight radius pulse for the core -->
-        <animate attributeName="r" values="66;72;66" dur="2.2s" repeatCount="indefinite" />
-      </circle>
-
-      <!-- outer ring that visually pulses -->
-      <circle cx="0" cy="0" r="96" fill="none" stroke="url(#ringGrad)" stroke-width="6" opacity="0.92">
-        <animate attributeName="r" values="96;104;96" dur="2.2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.92;1;0.92" dur="2.2s" repeatCount="indefinite" />
-      </circle>
-
-      <!-- inner accent ring -->
-      <circle cx="0" cy="0" r="48" fill="none" stroke="#bafcff" stroke-width="2.6" opacity="0.96">
-        <animate attributeName="opacity" values="0.96;1;0.96" dur="2.2s" repeatCount="indefinite" />
-      </circle>
-    </g>
-
-    <!-- lens -->
+  <!-- NovaCore's own mark: cyan core in a CyanSoft ring, one white satellite -->
+  <symbol id="i-core" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" fill="#14E3FF" fill-opacity=".1"/>
+    <circle cx="12" cy="12" r="8.6" fill="none" stroke="#7FF3FF" stroke-width="1.3"/>
+    <circle cx="12" cy="12" r="4.6" fill="url(#coreg)"/>
     <g>
-      <circle cx="0" cy="0" r="30" fill="#021a2b"/>
-      <circle cx="0" cy="0" r="18" fill="url(#coreGrad)" opacity="0.99"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="14s" repeatCount="indefinite"/>
+      <circle cx="12" cy="3.4" r="1.7" fill="#FFFFFF"/>
     </g>
+  </symbol>
 
-    <!-- small ring emblem (concentric) - included per NovaCore brand rule -->
-    <!-- <g transform="translate(120,-120)" aria-label="NovaCore ring emblem">
-      <circle cx="0" cy="0" r="10" fill="none" stroke="url(#ringGrad)" stroke-width="2.2" />
-      <circle cx="0" cy="0" r="5" fill="#bafcff" />
-    </g> -->
-  </g>
-
-  <!-- wordmark NOVACORE (right) -->
-  <g transform="translate(520,330)">
-    <text x="0" y="0" font-family="Montserrat, Inter, Roboto, Arial, sans-serif"
-      font-weight="800" font-size="96" letter-spacing="4" fill="#e6fbff">
-      NovaCore
-    </text>
-
-    <text x="0" y="56" font-family="Montserrat, Inter, Roboto, Arial, sans-serif"
-      font-weight="500" font-size="22" fill="#9fdcff" opacity="0.95">
-      The Core of Smarter Systems
-    </text>
-  </g>
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
 </svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="NovaCore, back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-core" width="24" height="24"/></svg>
+      <div>
+        <div class="wordmark">N O V A C O R E</div>
+        <div class="status"><span class="dot"></span>ready · 7 apps · android</div>
+      </div>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#apps">Apps</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
 </header>
+
+<main id="top">
+  <div class="gridtex" aria-hidden="true"></div>
+
+  <!-- ───────── hero: the NovaCore orb ───────── -->
+  <section class="hero" id="hero">
+    <svg class="traces" id="traces" aria-hidden="true"></svg>
+
+    <div class="orb" id="orb"><svg viewBox="-170 -170 340 340" role="img" aria-label="The NovaCore orb">
+      <defs>
+        <radialGradient id="orb-bloom"><stop offset="0" stop-color="#14E3FF"/><stop offset="1" stop-color="#14E3FF" stop-opacity="0"/></radialGradient>
+        <radialGradient id="orb-core" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#BAFCFF"/><stop offset=".4" stop-color="#14E3FF" stop-opacity=".98"/><stop offset="1" stop-color="#0A7CFF" stop-opacity=".86"/>
+        </radialGradient>
+        <linearGradient id="orb-ring" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#14E3FF"/><stop offset="1" stop-color="#0A7CFF"/></linearGradient>
+        <radialGradient id="orb-soft"><stop offset="0" stop-color="#14E3FF" stop-opacity=".45"/><stop offset="1" stop-color="#14E3FF" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- 1. bloom, 1.55x the ring, breathing -->
+      <circle class="bloom" r="158" fill="url(#orb-bloom)"/>
+      <!-- 2. dark core inside the ring -->
+      <circle r="102" fill="#03070D" fill-opacity=".55"/>
+      <!-- 3. rim: wide faint halo under a hairline -->
+      <circle class="rim-halo" r="102" fill="none" stroke="#14E3FF" stroke-width="10"/>
+      <circle r="102" fill="none" stroke="url(#orb-ring)" stroke-width="1.6" stroke-opacity=".9"/>
+      <!-- 4. inner ring with a drifting arc; a white satellite rides its head -->
+      <circle r="88" fill="none" stroke="#0D3352" stroke-width="1"/>
+      <g class="drift">
+        <path d="M 0 -88 A 88 88 0 0 1 63.3 -61.1" fill="none" stroke="#7FF3FF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="63.3" cy="-61.1" r="9" fill="#14E3FF" fill-opacity=".3"/>
+        <circle cx="63.3" cy="-61.1" r="3.6" fill="#FFFFFF"/>
+      </g>
+      <!-- 5. the NovaCore core: bright disc, accent ring, dark lens, inner light -->
+      <g class="core">
+        <circle r="74" fill="url(#orb-soft)"/>
+        <circle r="54" fill="url(#orb-core)"/>
+        <circle r="38" fill="none" stroke="#BAFCFF" stroke-width="2.2" stroke-opacity=".95"/>
+        <circle r="23" fill="#021A2B"/>
+        <circle r="13" fill="url(#orb-core)"/>
+      </g>
+    </svg></div>
+
+    <p class="hero-mark" aria-label="NovaCore">N O V A C O R E</p>
+    <h1>Small Android apps that make the <em>invisible</em> visible.</h1>
+    <p class="sub">Thunder you can see coming, the satellites behind your GPS, the night sky through your phone, your signal on a map, chat with no signal at all, and a piano that listens. Free, no ads, installed straight from here.</p>
+    <div class="cta">
+      <a class="btn primary" href="#apps">Browse the apps</a>
+      <a class="btn quiet" href="#install">How to install</a>
+    </div>
+    <div class="status"><span class="dot"></span>7 apps · android 8 and up · updated 6 dec 2026</div>
+  </section>
+
+  <!-- ───────── the apps ───────── -->
+  <section class="block" id="apps">
+    <div class="wrap">
+      <p class="section">The apps</p>
+      <h2>Seven instruments, one calm design.</h2>
+      <p class="intro">Each one does a single thing well and explains what it shows in plain words. Tap <b>Download APK</b> on your phone, or open <b>Details</b> for the package name, permissions and checksum.</p>
+
+      <div class="apps">
+
+        <article class="app reveal" id="novastrike">
+          <div class="app-head">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novastrike" width="100" height="100"/></svg></span>
+            <div><h3>NovaStrike</h3><div class="meta">v1.0 · 1.3 MB · android 8+</div></div>
+            <div class="tags"><span class="tag">Sky · live</span></div>
+          </div>
+          <p class="lead">Thunder, counted down to the second</p>
+          <p class="desc">A live lightning map. Strikes appear seconds after they happen, and each one's thunder spreads across the map as a sound wave that fades with its predicted loudness. When loud thunder is heading your way, a card counts down to when it arrives.</p>
+          <ul class="feats">
+            <li>Strikes cool from white through cyan to blue as they age, over 30 min, 1 h or 2 h</li>
+            <li>Countdown cards with seconds left, dB, distance and direction; the phone buzzes on arrival</li>
+            <li>Speed of sound corrected for the temperature where you are</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="apk/novastrike-1.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novastrike">Details</button>
+          </div>
+          <dl class="specs" id="spec-novastrike" hidden>
+            <dt>Package</dt><dd>com.supernova.lightning</dd>
+            <dt>Version</dt><dd><b>1.0</b> · build 1</dd>
+            <dt>Needs</dt><dd>android 8.0+ · location · internet · notifications</dd>
+            <dt>Data</dt><dd>strikes from Blitzortung.org (private, non-commercial use) · temperature from Open-Meteo</dd>
+            <dt>SHA-256</dt><dd><span class="hash">838add057b2066fa590716bd87564303d574fd7fc17594bb6dd52a445686cff6</span><button class="copy" type="button">Copy</button></dd>
+          </dl>
+        </article>
+
+        <article class="app reveal" id="novasat">
+          <div class="app-head">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novasat" width="100" height="100"/></svg></span>
+            <div><h3>NovaSat</h3><div class="meta">v1.0 · 4.0 MB · android 8+</div></div>
+            <div class="tags"><span class="tag">Space</span></div>
+          </div>
+          <p class="lead">Every catalogued satellite, on a globe in your hand</p>
+          <p class="desc">An orbital tracker that shows around 19,500 catalogued objects on a 3D globe. Pick one to follow it, see its orbit and next perigee and apogee, or switch to an Equal Earth map of its ground track.</p>
+          <ul class="feats">
+            <li>Search, filters and a saved list of the satellites you care about</li>
+            <li>Run time forward and back to watch orbits unfold</li>
+            <li>The catalogue ships inside the app, so the first launch works offline</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="apk/novasat-1.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novasat">Details</button>
+          </div>
+          <dl class="specs" id="spec-novasat" hidden>
+            <dt>Package</dt><dd>com.novasat.app</dd>
+            <dt>Version</dt><dd><b>1.0</b> · build 1</dd>
+            <dt>Needs</dt><dd>android 8.0+ · internet (for fresh orbits)</dd>
+            <dt>Data</dt><dd>orbital elements from CelesTrak, refreshed at most every 2 h</dd>
+            <dt>SHA-256</dt><dd><span class="hash">017aa55698ff85e1911ab56f6d5fcf22fa9a7e1a16081345d6521d33d2f0fb8c</span><button class="copy" type="button">Copy</button></dd>
+          </dl>
+        </article>
+
+        <article class="app reveal" id="novaloc">
+          <div class="app-head">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novaloc" width="100" height="100"/></svg></span>
+            <div><h3>NovaLoc</h3><div class="meta">v1.0 · 2.8 MB · android 11+</div></div>
+            <div class="tags"><span class="tag">GNSS</span></div>
+          </div>
+          <p class="lead">The satellites behind your GPS fix, by name</p>
+          <p class="desc">Every 20 seconds NovaLoc records your position and exactly which satellites your phone used for it, which ones it only heard, who each one is, its orbit, and how much longer your phone can keep using it.</p>
+          <ul class="feats">
+            <li>GPS, Galileo, GLONASS, BeiDou, QZSS, NavIC and SBAS satellites identified</li>
+            <li>A "where am I" panel with the error ellipse and HDOP, VDOP and PDOP</li>
+            <li>Hold the phone up to find each satellite in the sky</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="apk/novaloc-1.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novaloc">Details</button>
+          </div>
+          <dl class="specs" id="spec-novaloc" hidden>
+            <dt>Package</dt><dd>com.novaloc.app</dd>
+            <dt>Version</dt><dd><b>1.0</b> · build 1</dd>
+            <dt>Needs</dt><dd>android 11+ · location · internet · camera (sky view only)</dd>
+            <dt>Best on</dt><dd>phones with dual-frequency GNSS; built on a Galaxy S21 Ultra</dd>
+            <dt>Data</dt><dd>CelesTrak catalog · stars from HYG v4.1 · figures from Stellarium (CC BY-SA 4.0)</dd>
+            <dt>SHA-256</dt><dd><span class="hash">c2c4ae6b25d427ec88fa1519ece743922018fcecb63f2746a289ae3030ba41c3</span><button class="copy" type="button">Copy</button></dd>
+          </dl>
+        </article>
+
+        <article class="app reveal" id="novascope">
+          <div class="app-head">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novascope" width="100" height="100"/></svg></span>
+            <div><h3>NovaScope</h3><div class="meta">v1.0 · 7.0 MB · android 11+ · offline</div></div>
+            <div class="tags"><span class="tag">Sky</span><span class="tag amber">Preview</span></div>
+          </div>
+          <p class="lead">Hold your phone up and see the sky, drawn where it is</p>
+          <p class="desc">Stars, planets, the Moon's real phase, the Milky Way and Messier objects, drawn exactly where they are. The constellation nearest the middle of the screen is outlined, and a card tells you what you're looking at.</p>
+          <ul class="feats">
+            <li>Matches real stars seen by the camera to lock the heading to a fraction of a degree</li>
+            <li>About 8,850 stars, 109 Messier objects and all 88 constellations</li>
+            <li>The camera picture is never shown or saved; it only finds which way you face</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="apk/novascope-1.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novascope">Details</button>
+          </div>
+          <dl class="specs" id="spec-novascope" hidden>
+            <dt>Package</dt><dd>com.novascope.app</dd>
+            <dt>Version</dt><dd><b>1.0</b> · build 1 · preview (debug) build</dd>
+            <dt>Needs</dt><dd>android 11+ · gyroscope · OpenGL ES 3 · location · camera · no internet</dd>
+            <dt>SHA-256</dt><dd><span class="hash">db1eee3d8c452bb464f8f85c925979e20bd2dd6f91a8bf593d8edf10419a60f9</span><button class="copy" type="button">Copy</button></dd>
+          </dl>
+        </article>
+
+        <article class="app reveal" id="novacell">
+          <div class="app-head">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novacell" width="100" height="100"/></svg></span>
+            <div><h3>NovaCell</h3><div class="meta">v2.0 · 2.8 MB · android 12+</div></div>
+            <div class="tags"><span class="tag">Signal</span></div>
+          </div>
+          <p class="lead">Where your signal holds, and where it drops</p>
+          <p class="desc">Switch on recording and NovaCell notes your network type, signal strength and tower as you travel, even with the screen off, then paints it on a map: 5G green, 4G red, dead spots black, faded where the signal is weak.</p>
+          <ul class="feats">
+            <li>See it as a smooth trail, 100 m squares or a hexagon honeycomb</li>
+            <li>Tap any spot for its readings and the tower that served it</li>
+            <li>Send a map to another phone with Quick Share and open it there</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="apk/novacell-2.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novacell">Details</button>
+          </div>
+          <dl class="specs" id="spec-novacell" hidden>
+            <dt>Package</dt><dd>com.signalmapper.app</dd>
+            <dt>Version</dt><dd><b>2.0</b> · build 1</dd>
+            <dt>Needs</dt><dd>android 12+ · location · phone state · internet (map tiles) · notifications</dd>
+            <dt>Data</dt><dd>map © OpenStreetMap contributors</dd>
+            <dt>SHA-256</dt><dd><span class="hash">0efd7a3df5a7a5f0976d881b8168771e7f3be056e73b55cdb902fe9ed31b4736</span><button class="copy" type="button">Copy</button></dd>
+          </dl>
+        </article>
+
+        <article class="app reveal" id="novachat">
+          <div class="app-head">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novachat" width="100" height="100"/></svg></span>
+            <div><h3>NovaChat</h3><div class="meta">v1.1 · 1.7 MB · android 8+ · offline</div></div>
+            <div class="tags"><span class="tag">Chat</span></div>
+          </div>
+          <p class="lead">Keep talking with no internet or cell signal</p>
+          <p class="desc">Phones running NovaChat find each other over Bluetooth (and Wi-Fi Direct when Wi-Fi is on) and pass messages along, so a group can keep talking on a plane, a mountain or anywhere the network doesn't reach.</p>
+          <ul class="feats">
+            <li>End-to-end encrypted with a shared family code (AES-256-GCM)</li>
+            <li>Group chat and private chats, relayed by the phones in between</li>
+            <li>A flight banner with climb, cruise, descent and time to landing, fed from Tasker</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="apk/novachat-1.1.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novachat">Details</button>
+          </div>
+          <dl class="specs" id="spec-novachat" hidden>
+            <dt>Package</dt><dd>com.example.blechat</dd>
+            <dt>Version</dt><dd><b>1.1</b> · build 2 · leaves your Wi-Fi alone</dd>
+            <dt>Needs</dt><dd>android 8.0+ · Google Play services · bluetooth · nearby devices · location · notifications · no internet</dd>
+            <dt>SHA-256</dt><dd><span class="hash">5553cd968b5eb274bfc0df05e71cd728997a04e197a7d56c0782a7190fda8acd</span><button class="copy" type="button">Copy</button></dd>
+          </dl>
+        </article>
+
+        <article class="app reveal" id="novakeys">
+          <div class="app-head">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novakeys" width="100" height="100"/></svg></span>
+            <div><h3>NovaKeys</h3><div class="meta">v1.0.0 · 2.3 MB · android 11+ · offline</div></div>
+            <div class="tags"><span class="tag">Music</span></div>
+          </div>
+          <p class="lead">A glowing piano that listens</p>
+          <p class="desc">Choose exactly the keys you want from a full 88-key piano. Record on the screen, or put the phone next to a real piano and NovaKeys writes down every note you play, chords included. Then replay it, or play along.</p>
+          <ul class="feats">
+            <li>Notes glide down onto the keys; "Wait for me" holds the music until you play</li>
+            <li>Share any recording as a MIDI file</li>
+            <li>Nova, a tiny on-phone AI: "two octaves from C3", "practise Moonlight at half speed"</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="apk/novakeys-1.0.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novakeys">Details</button>
+          </div>
+          <dl class="specs" id="spec-novakeys" hidden>
+            <dt>Package</dt><dd>com.novakeys.piano</dd>
+            <dt>Version</dt><dd><b>1.0.0</b> · build 1</dd>
+            <dt>Needs</dt><dd>android 11+ · microphone (only to hear a real piano) · no internet</dd>
+            <dt>Privacy</dt><dd>no account, no ads; audio is analysed and discarded, never stored</dd>
+            <dt>SHA-256</dt><dd><span class="hash">a3c33534a06560d393743097801da81fdd537a2f29142c6d74b00f6e8e7a3b3a</span><button class="copy" type="button">Copy</button></dd>
+          </dl>
+        </article>
+
+        <article class="app help reveal">
+          <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-download-tile" width="100" height="100"/></svg></span>
+          <h3>New to installing APKs?</h3>
+          <p>It takes about a minute, and Android only asks once per browser. Here's what to tap.</p>
+          <a class="btn quiet" href="#install">Show me how</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── install ───────── -->
+  <section class="block" id="install">
+    <div class="wrap">
+      <p class="section">Install</p>
+      <h2>Three steps, about a minute.</h2>
+      <p class="intro">These apps aren't on the Play Store, so you install the file yourself. Do this on the Android phone you want them on.</p>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="n">01</div>
+          <div class="cap">Download</div>
+          <p>Tap <b>Download APK</b> on the app you want. The file lands in your Downloads.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">02</div>
+          <div class="cap">Allow the install</div>
+          <p>Open the file. The first time, Android asks whether your browser may install apps: tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">03</div>
+          <div class="cap">Open</div>
+          <p>Tap <b>Install</b>, then <b>Open</b>. To update later, install the newer APK over the old one.</p>
+        </div>
+      </div>
+      <div class="notice reveal" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
+        <div><b>Play Protect may say it doesn't recognise the developer.</b> That's expected for apps installed outside the Play Store. If you want to be sure a file is the one published here, compare its SHA-256 with the one under Details.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-core" width="24" height="24"/></svg>
+      <div>
+        <div class="wordmark">N O V A C O R E</div>
+        <div class="status" style="color:var(--faint)">© 2026 luk45.com</div>
+      </div>
+    </div>
+    <p class="credits">Data by <a href="https://www.blitzortung.org/">Blitzortung.org</a> · <a href="https://celestrak.org/">CelesTrak</a> · <a href="https://open-meteo.com/">Open-Meteo.com</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · HYG · Stellarium</p>
+  </div>
+</footer>
+
+<!-- a tile mark for the "new to APKs" card: the ring, with a download arrow -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-download-tile" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <path d="M54 42v19m0 0-7-7m7 7 7-7M45 67h18" fill="none" stroke="#C4F4FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement.style;
+
+  /* ── Living sky (§2.8): navy at night, lifting toward ocean blue by day. ──
+     No location is asked for, so dawn and dusk come from a rough sunrise/sunset
+     for the visitor's month. ?sky=day or ?sky=night forces one for previews. */
+  function mix(a, b, t) {
+    var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    var r = Math.round(((pa >> 16) & 255) + ((((pb >> 16) & 255) - ((pa >> 16) & 255)) * t));
+    var g = Math.round(((pa >> 8) & 255) + ((((pb >> 8) & 255) - ((pa >> 8) & 255)) * t));
+    var bl = Math.round((pa & 255) + (((pb & 255) - (pa & 255)) * t));
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+  function smooth(e0, e1, x) { var t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
+  function daylight() {
+    var q = /[?&]sky=(day|night)/.exec(location.search);
+    if (q) return q[1] === 'day' ? 1 : 0;
+    var now = new Date();
+    var h = now.getHours() + now.getMinutes() / 60;
+    // A mid-latitude year: ~6:00 to 20:30 in June, ~7:45 to 16:30 in December.
+    var season = Math.cos((now.getMonth() + now.getDate() / 31 - 5.7) / 12 * 2 * Math.PI); // 1 in late June
+    var rise = 6.9 - 0.9 * season, set = 18.5 + 2 * season;
+    var dawn = smooth(rise - 40 / 60, rise + 80 / 60, h);
+    var dusk = 1 - smooth(set - 80 / 60, set + 40 / 60, h);
+    return Math.min(dawn, dusk);
+  }
+  function paintSky() {
+    var d = daylight();
+    root.setProperty('--sky-top', mix('#03070D', '#13548C', d));
+    root.setProperty('--sky-mid', mix('#03070D', '#0A2E52', d));
+    root.setProperty('--sky-bot', mix('#03070D', '#050F1C', d));
+    root.setProperty('--on-sky', mix('#3C86B3', '#9AD4F2', d));
+    // Mood: Blue, blended 45% toward Bg at night (#074792), alpha 26% at night, halved by day.
+    root.setProperty('--mood', mix('#074792', '#0A7CFF', d).replace('rgb', 'rgba').replace(')', ',' + (0.26 - 0.13 * d).toFixed(3) + ')'));
+  }
+  paintSky();
+  setInterval(paintSky, 60000);
+
+  /* ── Circuit traces from the orb out to the page edges (§5.1) ── */
+  var hero = document.getElementById('hero');
+  var orb = document.getElementById('orb');
+  var traces = document.getElementById('traces');
+  var NS = 'http://www.w3.org/2000/svg';
+  function drawTraces() {
+    // Layout offsets, not getBoundingClientRect: they ignore the intro's rise transform.
+    var W = hero.offsetWidth, H = hero.offsetHeight, ow = orb.offsetWidth, oh = orb.offsetHeight;
+    var unit = ow / 340;
+    var cx = orb.offsetLeft + ow / 2, cy = orb.offsetTop + oh / 2;
+    var R = 102 * unit + 7;
+    var out = 28 * unit, bend = 20 * unit;
+    var plan = [
+      { side: -1, dy: -0.46, up: -1 }, { side: -1, dy: 0.26, up: 1 },
+      { side: 1, dy: -0.18, up: -1 }, { side: 1, dy: 0.5, up: 1 }
+    ];
+    traces.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    traces.innerHTML = '';
+    plan.forEach(function (p) {
+      var y0 = cy + p.dy * R;
+      var x0 = cx + p.side * Math.sqrt(R * R - (p.dy * R) * (p.dy * R));
+      var x1 = x0 + p.side * out, x2 = x1 + p.side * bend, y2 = y0 + p.up * bend;
+      var x3 = p.side < 0 ? 8 : W - 8;
+      if ((x3 - x2) * p.side < 40) return; // no room: leave it out
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', 'M' + x0 + ' ' + y0 + 'H' + x1 + 'L' + x2 + ' ' + y2 + 'H' + x3);
+      path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#0D3352'); path.setAttribute('stroke-width', '1');
+      traces.appendChild(path);
+      var dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('cx', x3); dot.setAttribute('cy', y2); dot.setAttribute('r', '2.2');
+      dot.setAttribute('fill', '#14E3FF'); dot.setAttribute('fill-opacity', '.55');
+      traces.appendChild(dot);
+    });
+  }
+  drawTraces();
+  window.addEventListener('resize', drawTraces);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawTraces);
+
+  /* ── Details toggles and checksum copy ── */
+  document.querySelectorAll('.actions [aria-controls]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open);
+      panel.hidden = !open;
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var hash = b.previousElementSibling.textContent;
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(hash).then(done, function () {});
+    });
+  });
+
+  /* ── Things arrive from just below (§7) ── */
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  if (reduce) document.querySelectorAll('svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+})();
+</script>
+</body>
+</html>

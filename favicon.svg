@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <radialGradient id="bg" cx="54" cy="54" r="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A2B47"/>
+      <stop offset="1" stop-color="#03070D"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#E8FEFF"/>
+      <stop offset=".4" stop-color="#7FF3FF"/>
+      <stop offset=".75" stop-color="#14E3FF"/>
+      <stop offset="1" stop-color="#0A7CFF"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <circle cx="54" cy="54" r="30" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="10"/>
+  <circle cx="54" cy="54" r="30" fill="none" stroke="#14E3FF" stroke-width="3.2"/>
+  <circle cx="54" cy="54" r="16" fill="url(#core)"/>
+  <circle cx="54" cy="54" r="6.5" fill="#03070D"/>
+  <circle cx="75.2" cy="32.8" r="8" fill="#14E3FF" fill-opacity=".4"/>
+  <circle cx="75.2" cy="32.8" r="3.6" fill="#FFFFFF"/>
+</svg>
