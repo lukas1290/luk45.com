@@ -1,0 +1,6 @@
+# gradlew is a shell script: Windows line endings would break it on macOS and Linux.
+tools/templates/gradlew text eol=lf
+*.bat text eol=crlf
+*.apk binary
+*.zip binary
+*.jar binary

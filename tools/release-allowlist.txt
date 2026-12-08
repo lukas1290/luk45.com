@@ -1,0 +1,23 @@
+# Reviewed, known-safe hits for tools/release_check.py. PUBLIC FILE: never put anything personal here.
+# Format (TAB-separated): rule-id <TAB> matched text (glob) <TAB> path glob <TAB> optional sha256=<file hash>
+# Every entry says why it is safe. Pin files with sha256 so a changed file is reviewed again.
+
+# Google's platform certificate, embedded in Google Play services (NovaCell, NovaChat)
+email	android@android.com	*classes*.dex
+# random bytes inside a compressed PNG that happen to look like an address
+email	*@dcc4d.dcc*	*.png
+# the co-author line Claude Code adds to commit messages
+email	noreply@anthropic.com	history:commit-messages-and-authors*
+# this script's own rule definitions
+home-path	*	tools/release_check.py*
+onedrive	*	tools/release_check.py*
+appdata	*	tools/release_check.py*
+private-ip	*	tools/release_check.py*
+# NovaSat's first-run defaults: UTC, labels on, the ISS as the one saved example. No location, nothing personal.
+forbidden-file	user.json	*assets/*seed/user.json	sha256=5460d5151ad1a5d94c1bb3a3e95c28593149954b5b0915e184861e5c1a214c23
+# this allowlist itself
+email	*	tools/release-allowlist.txt*
+# contact lines on NASA's public eclipse pages, kept as NovaSol's parser test samples
+email	*@nasa.gov	*/src/test/resources/SE*.html*
+# NovaScope 1.0 is published as a preview (debug) build, and the page says so. Pinned: a new NovaScope APK is checked again.
+debuggable	android:debuggable=true	*apk/novascope-1.0.apk	sha256=db1eee3d8c452bb464f8f85c925979e20bd2dd6f91a8bf593d8edf10419a60f9

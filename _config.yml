@@ -1,0 +1,5 @@
+# GitHub Pages builds the site from this repo. Serve the page and its downloads only:
+# the tools and the notes for Claude Code stay in the repo (which is public anyway), not on the website.
+exclude:
+  - CLAUDE.md
+  - tools/

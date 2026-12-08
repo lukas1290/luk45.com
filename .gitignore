@@ -1,3 +1,15 @@
-# Source projects and design notes: kept locally, not published to the site
+# Everything committed here is published to the whole world (GitHub + luk45.com). See CLAUDE.md.
+
+# Source projects and design notes: kept locally, not published as they are
 References/
 ClaudeContext/
+
+# Private: personal patterns for the release check, local notes and paths, Claude Code settings
+.release-check.private
+CLAUDE.local.md
+.claude/
+
+# Working folders for building release archives
+.staging/
+__pycache__/
+*.pyc
