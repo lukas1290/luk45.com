@@ -9,14 +9,14 @@ email	*@dcc4d.dcc*	*.png
 # the co-author line Claude Code adds to commit messages
 email	noreply@anthropic.com	history:commit-messages-and-authors*
 # this script's own rule definitions
-home-path	*	tools/release_check.py*
-onedrive	*	tools/release_check.py*
-appdata	*	tools/release_check.py*
-private-ip	*	tools/release_check.py*
+home-path	*	*tools/release_check.py*
+onedrive	*	*tools/release_check.py*
+appdata	*	*tools/release_check.py*
+private-ip	*	*tools/release_check.py*
 # NovaSat's first-run defaults: UTC, labels on, the ISS as the one saved example. No location, nothing personal.
 forbidden-file	user.json	*assets/*seed/user.json	sha256=5460d5151ad1a5d94c1bb3a3e95c28593149954b5b0915e184861e5c1a214c23
 # this allowlist itself
-email	*	tools/release-allowlist.txt*
+email	*	*tools/release-allowlist.txt*
 # contact lines on NASA's public eclipse pages, kept as NovaSol's parser test samples
 email	*@nasa.gov	*/src/test/resources/SE*.html*
 # NovaScope 1.0 is published as a preview (debug) build, and the page says so. Pinned: a new NovaScope APK is checked again.
