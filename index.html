@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NovaCore · Android apps</title>
-<meta name="description" content="NovaCore: small Android apps that make the invisible visible. Live lightning, satellites, the night sky, mobile coverage, offline chat and a piano that listens. Free APK downloads.">
+<meta name="description" content="NovaCore: small Android apps that make the invisible visible. Live lightning, satellites and their re-entries, solar eclipses, the night sky, mobile coverage, offline chat and a piano that listens. Free APK downloads.">
 <meta name="theme-color" content="#03070D">
 <meta property="og:title" content="NovaCore · Android apps">
 <meta property="og:description" content="Small Android apps that make the invisible visible. Free APK downloads.">
@@ -236,18 +236,6 @@ footer{border-top:1px solid var(--grid);padding:28px 0 calc(36px + env(safe-area
     <radialGradient id="lbg" cx="54" cy="54" r="58" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#0A2B47"/><stop offset="1" stop-color="#03070D"/>
     </radialGradient>
-    <radialGradient id="ns1" cx="54" cy="54" r="24" gradientUnits="userSpaceOnUse">
-      <stop offset=".55" stop-color="#5CC8FF" stop-opacity=".4"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="ns2" cx="49" cy="48" r="19.5" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#9BE2FF"/><stop offset=".35" stop-color="#4FB3FF"/><stop offset=".75" stop-color="#1D5FBF"/><stop offset="1" stop-color="#0B2A5C"/>
-    </radialGradient>
-    <radialGradient id="ns3" cx="63" cy="64" r="18.5" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#02040A" stop-opacity=".7"/><stop offset=".55" stop-color="#02040A" stop-opacity=".25"/><stop offset="1" stop-color="#02040A" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="ns4" cx="75.35" cy="50.36" r="6" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".67"/><stop offset=".4" stop-color="#5CC8FF" stop-opacity=".25"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/>
-    </radialGradient>
     <radialGradient id="coreg" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#E8FEFF"/><stop offset=".4" stop-color="#7FF3FF"/><stop offset=".75" stop-color="#14E3FF"/><stop offset="1" stop-color="#0A7CFF" stop-opacity=".9"/>
     </radialGradient>
@@ -255,24 +243,36 @@ footer{border-top:1px solid var(--grid);padding:28px 0 calc(36px + env(safe-area
 
   <symbol id="i-novastrike" viewBox="16 16 76 76">
     <rect width="108" height="108" fill="url(#lbg)"/>
-    <circle cx="54" cy="54" r="32" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="1.6"/>
-    <circle cx="54" cy="54" r="24" fill="none" stroke="#14E3FF" stroke-opacity=".4" stroke-width="1.8"/>
-    <path transform="translate(33 33) scale(1.75)" fill="#14E3FF" d="M7,2v11h3v9l7,-12h-4l4,-8z"/>
+    <circle cx="54" cy="54" r="31" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="1.6"/>
+    <circle cx="54" cy="54" r="23" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="23" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <path fill="#14E3FF" d="M47.75,41.5L47.75,55.25L51.5,55.25L51.5,66.5L60.25,51.5L55.25,51.5L60.25,41.5Z"/>
   </symbol>
 
   <symbol id="i-novasat" viewBox="16 16 76 76">
     <rect width="108" height="108" fill="url(#lbg)"/>
-    <circle cx="54" cy="54" r="24" fill="url(#ns1)"/>
-    <path d="M78.02,42.8 A26.5,9.3 -25 0 0 29.98,65.2" fill="none" stroke="#FFC94D" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
-    <circle cx="54" cy="54" r="15" fill="url(#ns2)"/>
-    <circle cx="54" cy="54" r="15" fill="url(#ns3)"/>
-    <circle cx="54" cy="54" r="14.6" fill="none" stroke="#5CC8FF" stroke-opacity=".55" stroke-width=".9"/>
-    <path d="M29.98,65.2 A26.5,9.3 -25 0 0 78.02,42.8" fill="none" stroke="#FFC94D" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="29.98" cy="65.2" r="2.8" fill="#020610"/><circle cx="29.98" cy="65.2" r="2" fill="#2EE59D"/>
-    <circle cx="78.02" cy="42.8" r="2.8" fill="#020610"/><circle cx="78.02" cy="42.8" r="2" fill="#FF7A45"/>
-    <circle cx="75.35" cy="50.36" r="6" fill="url(#ns4)"/>
-    <circle cx="75.35" cy="50.36" r="3.3" fill="none" stroke="#FFFFFF" stroke-opacity=".95" stroke-width="1"/>
-    <circle cx="75.35" cy="50.36" r="1.45" fill="#FFFFFF"/>
+    <circle cx="54" cy="54" r="23" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="23" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <g transform="rotate(-30 54 54)">
+      <path fill="#C4F4FF" d="M37.5,51.2h9.5v5.6h-9.5z M61,51.2h9.5v5.6h-9.5z"/>
+      <path fill="none" stroke="#03070D" stroke-width=".9" d="M42.25,51.2v5.6 M65.75,51.2v5.6"/>
+      <path fill="none" stroke="#C4F4FF" stroke-width="1.4" d="M47,54h3 M58,54h3"/>
+      <path fill="#C4F4FF" d="M50,49.5h8v9h-8z"/>
+      <path fill="none" stroke="#C4F4FF" stroke-width="1.2" stroke-linecap="round" d="M54,49.5v-3.6"/>
+      <circle cx="54" cy="45.2" r="1.9" fill="#FFFFFF"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-novasol" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="30.5" fill="none" stroke="#14E3FF" stroke-opacity=".13" stroke-width="3"/>
+    <circle cx="54" cy="54" r="23" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="23" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <circle cx="54" cy="54" r="12.8" fill="none" stroke="#7FF3FF" stroke-opacity=".33" stroke-width="4"/>
+    <circle cx="54" cy="54" r="12" fill="#03070D"/>
+    <circle cx="54" cy="54" r="12.6" fill="none" stroke="#7FF3FF" stroke-width="1.4"/>
+    <circle cx="63.1" cy="44.9" r="5.2" fill="#14E3FF" fill-opacity=".4"/>
+    <circle cx="63.1" cy="44.9" r="2.4" fill="#FFFFFF"/>
   </symbol>
 
   <symbol id="i-novaloc" viewBox="16 16 76 76">
@@ -349,7 +349,7 @@ footer{border-top:1px solid var(--grid);padding:28px 0 calc(36px + env(safe-area
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-core" width="24" height="24"/></svg>
       <div>
         <div class="wordmark">N O V A C O R E</div>
-        <div class="status"><span class="dot"></span>ready · 7 apps · android</div>
+        <div class="status"><span class="dot"></span>ready · 8 apps · android</div>
       </div>
     </a>
     <nav class="topnav" aria-label="Sections">
@@ -401,19 +401,19 @@ footer{border-top:1px solid var(--grid);padding:28px 0 calc(36px + env(safe-area
 
     <p class="hero-mark" aria-label="NovaCore">N O V A C O R E</p>
     <h1>Small Android apps that make the <em>invisible</em> visible.</h1>
-    <p class="sub">Thunder you can see coming, the satellites behind your GPS, the night sky through your phone, your signal on a map, chat with no signal at all, and a piano that listens. Free, no ads, installed straight from here.</p>
+    <p class="sub">Thunder you can see coming, satellites on their way down, the next eclipse and where to watch it, the satellites behind your GPS, the night sky through your phone, your signal on a map, chat with no signal at all, and a piano that listens. Free, no ads, installed straight from here.</p>
     <div class="cta">
       <a class="btn primary" href="#apps">Browse the apps</a>
       <a class="btn quiet" href="#install">How to install</a>
     </div>
-    <div class="status"><span class="dot"></span>7 apps · android 8 and up · updated 6 dec 2026</div>
+    <div class="status"><span class="dot"></span>8 apps · android 8 and up · updated 8 dec 2026</div>
   </section>
 
   <!-- ───────── the apps ───────── -->
   <section class="block" id="apps">
     <div class="wrap">
       <p class="section">The apps</p>
-      <h2>Seven instruments, one calm design.</h2>
+      <h2>Eight instruments, one calm design.</h2>
       <p class="intro">Each one does a single thing well and explains what it shows in plain words. Tap <b>Download APK</b> on your phone, or open <b>Details</b> for the package name, permissions and checksum.</p>
 
       <div class="apps">
@@ -421,7 +421,7 @@ footer{border-top:1px solid var(--grid);padding:28px 0 calc(36px + env(safe-area
         <article class="app reveal" id="novastrike">
           <div class="app-head">
             <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novastrike" width="100" height="100"/></svg></span>
-            <div><h3>NovaStrike</h3><div class="meta">v1.0 · 1.3 MB · android 8+</div></div>
+            <div><h3>NovaStrike</h3><div class="meta">v1.1 · 1.4 MB · android 8+</div></div>
             <div class="tags"><span class="tag">Sky · live</span></div>
           </div>
           <p class="lead">Thunder, counted down to the second</p>
@@ -432,41 +432,67 @@ footer{border-top:1px solid var(--grid);padding:28px 0 calc(36px + env(safe-area
             <li>Speed of sound corrected for the temperature where you are</li>
           </ul>
           <div class="actions">
-            <a class="btn secondary" href="apk/novastrike-1.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <a class="btn secondary" href="apk/novastrike-1.1.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
             <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novastrike">Details</button>
           </div>
           <dl class="specs" id="spec-novastrike" hidden>
             <dt>Package</dt><dd>com.supernova.lightning</dd>
-            <dt>Version</dt><dd><b>1.0</b> · build 1</dd>
+            <dt>Version</dt><dd><b>1.1</b> · build 2 · the new NovaCore look · installs over 1.0 and keeps your settings</dd>
             <dt>Needs</dt><dd>android 8.0+ · location · internet · notifications</dd>
-            <dt>Data</dt><dd>strikes from Blitzortung.org (private, non-commercial use) · temperature from Open-Meteo</dd>
-            <dt>SHA-256</dt><dd><span class="hash">838add057b2066fa590716bd87564303d574fd7fc17594bb6dd52a445686cff6</span><button class="copy" type="button">Copy</button></dd>
+            <dt>Data</dt><dd>strikes from Blitzortung.org (private, non-commercial use) · temperature from Open-Meteo · map from Esri</dd>
+            <dt>SHA-256</dt><dd><span class="hash">3c73bf74cf7ecde5eefafe4274e2e6e4ec9ce97653581357ababeeaaaf92f603</span><button class="copy" type="button">Copy</button></dd>
           </dl>
         </article>
 
         <article class="app reveal" id="novasat">
           <div class="app-head">
             <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novasat" width="100" height="100"/></svg></span>
-            <div><h3>NovaSat</h3><div class="meta">v1.0 · 4.0 MB · android 8+</div></div>
+            <div><h3>NovaSat</h3><div class="meta">v2.0 · 5.8 MB · android 8+</div></div>
             <div class="tags"><span class="tag">Space</span></div>
           </div>
-          <p class="lead">Every catalogued satellite, on a globe in your hand</p>
-          <p class="desc">An orbital tracker that shows around 19,500 catalogued objects on a 3D globe. Pick one to follow it, see its orbit and next perigee and apogee, or switch to an Equal Earth map of its ground track.</p>
+          <p class="lead">Every catalogued satellite, and when it will fall back to Earth</p>
+          <p class="desc">An orbital tracker that shows around 19,500 catalogued objects on a 3D globe. Pick one to follow it, or ask when it will re-enter: NovaSat works out the countdown, how sure it is, where it could come down and what survives, right on your phone.</p>
           <ul class="feats">
-            <li>Search, filters and a saved list of the satellites you care about</li>
-            <li>Run time forward and back to watch orbits unfold</li>
+            <li>Re-entry forecasts with an uncertainty window, lifetime and decay charts, break-up and the debris footprint</li>
+            <li>Passes over you, a sky plot, Doppler, close-approach screening, aurora and space weather</li>
             <li>The catalogue ships inside the app, so the first launch works offline</li>
           </ul>
           <div class="actions">
-            <a class="btn secondary" href="apk/novasat-1.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <a class="btn secondary" href="apk/novasat-2.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
             <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novasat">Details</button>
           </div>
           <dl class="specs" id="spec-novasat" hidden>
             <dt>Package</dt><dd>com.novasat.app</dd>
+            <dt>Version</dt><dd><b>2.0</b> · build 2 · installs over 1.0 and keeps your saved satellites</dd>
+            <dt>Needs</dt><dd>android 8.0+ · internet (for fresh orbits) · location (only if you ask for passes from where you are)</dd>
+            <dt>Data</dt><dd>orbital elements and space weather from CelesTrak · atmosphere from NRLMSIS 2.1</dd>
+            <dt>SHA-256</dt><dd><span class="hash">aaf301a7b797c26bad451f13bc9225b7b50b8af9b962b4399129055e65a219b0</span><button class="copy" type="button">Copy</button></dd>
+          </dl>
+        </article>
+
+        <article class="app reveal" id="novasol">
+          <div class="app-head">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novasol" width="100" height="100"/></svg></span>
+            <div><h3>NovaSol</h3><div class="meta">v1.0 · 1.6 MB · android 8+</div></div>
+            <div class="tags"><span class="tag">Sky</span><span class="tag">New</span></div>
+          </div>
+          <p class="lead">Every solar eclipse, and the best place to stand for it</p>
+          <p class="desc">Every solar eclipse from 1950 to 2100, worked out on your phone. Open one to see the path of totality on a map and exactly what you'd see from where you are, then switch to the live view on the day for the contact times and a countdown.</p>
+          <ul class="feats">
+            <li>Best spots within a two-hour drive, scored for the centre line, dark skies and length of totality</li>
+            <li>Cloud cover at the eclipse hour: a forecast when it's close, past years when it isn't</li>
+            <li>A spoken countdown that says when to take your glasses off and put them back on, and lets you rehearse it</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="apk/novasol-1.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novasol">Details</button>
+          </div>
+          <dl class="specs" id="spec-novasol" hidden>
+            <dt>Package</dt><dd>com.supernova.eclipse</dd>
             <dt>Version</dt><dd><b>1.0</b> · build 1</dd>
-            <dt>Needs</dt><dd>android 8.0+ · internet (for fresh orbits)</dd>
-            <dt>Data</dt><dd>orbital elements from CelesTrak, refreshed at most every 2 h</dd>
-            <dt>SHA-256</dt><dd><span class="hash">017aa55698ff85e1911ab56f6d5fcf22fa9a7e1a16081345d6521d33d2f0fb8c</span><button class="copy" type="button">Copy</button></dd>
+            <dt>Needs</dt><dd>android 8.0+ · location · internet (maps, weather, drive times)</dd>
+            <dt>Data</dt><dd>eclipse elements from NASA GSFC · weather from Open-Meteo · drive times from OSRM · light pollution atlas by D. Lorenz · map from Esri</dd>
+            <dt>SHA-256</dt><dd><span class="hash">bdc5180899e06c9fe95dd748e1375b7cd45317cfebc1df1cc1e4dcf781f42160</span><button class="copy" type="button">Copy</button></dd>
           </dl>
         </article>
 
@@ -650,7 +676,7 @@ footer{border-top:1px solid var(--grid);padding:28px 0 calc(36px + env(safe-area
         <div class="status" style="color:var(--faint)">© 2026 luk45.com</div>
       </div>
     </div>
-    <p class="credits">Data by <a href="https://www.blitzortung.org/">Blitzortung.org</a> · <a href="https://celestrak.org/">CelesTrak</a> · <a href="https://open-meteo.com/">Open-Meteo.com</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · HYG · Stellarium</p>
+    <p class="credits">Data by <a href="https://www.blitzortung.org/">Blitzortung.org</a> · <a href="https://celestrak.org/">CelesTrak</a> · <a href="https://eclipse.gsfc.nasa.gov/">NASA GSFC</a> · <a href="https://open-meteo.com/">Open-Meteo.com</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Esri · <a href="https://project-osrm.org/">OSRM</a> · <a href="https://djlorenz.github.io/astronomy/lp/">D. Lorenz</a> · HYG · Stellarium</p>
   </div>
 </footer>
 
