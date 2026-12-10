@@ -41,11 +41,10 @@ If you are not sure whether something is personal, leave it out and ask the owne
 2. `python -I tools/check_site.py` must print OK. Every size and SHA-256 on the page matches its file, every link
    works, and every file in `apk/` and `source/` is listed. `--fix` rewrites the sizes and checksums from the files.
 3. `git status` and `git diff --cached --stat`: you know what every staged file is.
-4. `git config user.email` must be a `…@users.noreply.github.com` address. If it is not, don't commit: ask the
-   owner to set it for this repo (GitHub → Settings → Emails shows theirs).
+4. The author email stays as `git config user.email` has it: the owner chose that. Don't change git config.
 5. Commit messages say what changed, with no names, paths or personal context.
 
-The owner pushes. Never force-push or rewrite history without the owner's explicit go-ahead.
+Push when the owner asks you to. Never force-push or rewrite history without the owner's explicit go-ahead.
 `python -I tools/release_check.py --history` scans every past commit (files, messages, authors). Report what it
 finds; don't fix history on your own.
 

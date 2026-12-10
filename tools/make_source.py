@@ -81,7 +81,7 @@ OSRM = "Drive times: the public OSRM demo server (project-osrm.org), loaded at r
 LORENZ = "Light pollution atlas: David Lorenz (djlorenz.github.io/astronomy/lp), loaded at run time."
 
 APPS = {
-    "novacell": dict(name="NovaCell", version="2.0", package="com.signalmapper.app",
+    "novacell": dict(name="NovaCell", version="2.1", package="com.signalmapper.app",
                      summary="Records your network type, signal strength and serving tower as you travel, and paints them on a map.",
                      notices=[ANDROIDX, KOTLIN, PLAY, OSM]),
     "novachat": dict(name="NovaChat", version="1.1", package="com.example.blechat",

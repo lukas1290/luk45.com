@@ -420,14 +420,9 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
 
   <symbol id="i-novacell" viewBox="16 16 76 76">
     <rect width="108" height="108" fill="url(#lbg)"/>
-    <circle cx="54" cy="54" r="24" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
-    <circle cx="54" cy="54" r="24" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
-    <ellipse cx="54" cy="68.6" rx="7" ry="1.8" fill="none" stroke="#14E3FF" stroke-opacity=".45" stroke-width=".8"/>
-    <path d="M54,67L46,58.56A11,11 0,1 1,62,58.56Z" fill="none" stroke="#C4F4FF" stroke-width="2.4" stroke-linejoin="round"/>
-    <rect x="48.2" y="52.5" width="2" height="2" fill="#0A7CFF"/>
-    <rect x="51.4" y="51" width="2" height="3.5" fill="#4AA8FF"/>
-    <rect x="54.6" y="49.5" width="2" height="5" fill="#14E3FF"/>
-    <rect x="57.8" y="48" width="2" height="6.5" fill="#7FF3FF"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <path fill="#C4F4FF" fill-rule="evenodd" d="M54,65.25L47.246,56.41A8.5,8.5 0,1 1,60.754,56.41Z M49.05,52.4h1.8v2.2h-1.8z M51.75,51h1.8v3.6h-1.8z M54.45,49.6h1.8v5h-1.8z M57.15,48.2h1.8v6.4h-1.8z"/>
   </symbol>
 
   <symbol id="i-novachat" viewBox="16 16 76 76">
@@ -550,7 +545,7 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
       <a class="btn primary" href="#android">Get the Android apps</a>
       <a class="btn quiet" href="#source">Read the source</a>
     </div>
-    <div class="status"><span class="dot"></span>8 android apps · source under mit · updated 8 dec 2026</div>
+    <div class="status"><span class="dot"></span>8 android apps · source under mit · updated 10 dec 2026</div>
   </section>
 
   <!-- ───────── Android ───────── -->
@@ -702,7 +697,7 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
         <article class="app reveal" id="novacell">
           <div class="app-head">
             <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novacell" width="100" height="100"/></svg></span>
-            <div><h3>NovaCell</h3><div class="meta">v2.0 · <span data-size-for="apk/novacell-2.0.apk">2.8 MB</span> · android 12+</div></div>
+            <div><h3>NovaCell</h3><div class="meta">v2.1 · <span data-size-for="apk/novacell-2.1.apk">2.6 MB</span> · android 12+</div></div>
             <div class="tags"><span class="tag">Signal</span></div>
           </div>
           <p class="lead">Where your signal holds, and where it drops</p>
@@ -713,15 +708,15 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
             <li>Send a map to another phone with Quick Share and open it there</li>
           </ul>
           <div class="actions">
-            <a class="btn secondary" href="apk/novacell-2.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
+            <a class="btn secondary" href="apk/novacell-2.1.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download APK</a>
             <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novacell">Details</button>
           </div>
           <dl class="specs" id="spec-novacell" hidden>
             <dt>Package</dt><dd>com.signalmapper.app</dd>
-            <dt>Version</dt><dd><b>2.0</b> · build 1</dd>
+            <dt>Version</dt><dd><b>2.1</b> · build 2 · the new NovaCore look · installs over 2.0 and keeps your maps</dd>
             <dt>Needs</dt><dd>android 12+ · location · phone state · internet (map tiles) · notifications</dd>
             <dt>Data</dt><dd>map © OpenStreetMap contributors</dd>
-            <dt>SHA-256</dt><dd><span class="hash" data-for="apk/novacell-2.0.apk">0efd7a3df5a7a5f0976d881b8168771e7f3be056e73b55cdb902fe9ed31b4736</span><button class="copy" type="button">Copy</button></dd>
+            <dt>SHA-256</dt><dd><span class="hash" data-for="apk/novacell-2.1.apk">51bddff4d05e0cb8b24f619ef50db77ef435d8eb370e93d54117c8c64d5fb6a2</span><button class="copy" type="button">Copy</button></dd>
             <dt>Source</dt><dd><a class="link" href="#src-novacell">Kotlin project · MIT</a></dd>
           </dl>
         </article>
@@ -871,11 +866,11 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
           <li class="row" id="src-novacell">
             <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novacell" width="100" height="100"/></svg></span>
             <div>
-              <div class="row-title">NovaCell<span class="ver">2.0</span></div>
-              <div class="row-line">Kotlin · Jetpack Compose · <span data-size-for="source/novacell-2.0-source.zip">245 KB</span></div>
-              <div class="row-hash"><span>sha-256</span><span class="hash" data-for="source/novacell-2.0-source.zip">5f3c7803358311ad951d236cba50b3a32ca833137672bf51a0e5b5b9a608ccb2</span><button class="copy" type="button">Copy</button></div>
+              <div class="row-title">NovaCell<span class="ver">2.1</span></div>
+              <div class="row-line">Kotlin · Jetpack Compose · <span data-size-for="source/novacell-2.1-source.zip">101 KB</span></div>
+              <div class="row-hash"><span>sha-256</span><span class="hash" data-for="source/novacell-2.1-source.zip">eeaab329eccd7429382855387739af5dc9caf300fef69744f144dc1f22ea0342</span><button class="copy" type="button">Copy</button></div>
             </div>
-            <a class="btn secondary small" href="source/novacell-2.0-source.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download .zip</a>
+            <a class="btn secondary small" href="source/novacell-2.1-source.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download .zip</a>
           </li>
           <li class="row" id="src-novachat">
             <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novachat" width="100" height="100"/></svg></span>
