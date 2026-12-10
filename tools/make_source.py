@@ -87,7 +87,7 @@ APPS = {
     "novachat": dict(name="NovaChat", version="1.1", package="com.example.blechat",
                      summary="Offline, end-to-end encrypted family chat over Bluetooth and Wi-Fi Direct, relayed phone to phone.",
                      notices=[ANDROIDX, KOTLIN, PLAY]),
-    "novakeys": dict(name="NovaKeys", version="1.0.0", package="com.novakeys.piano",
+    "novakeys": dict(name="NovaKeys", version="1.1.0", package="com.novakeys.piano",
                      summary="A glowing piano with exactly the keys you choose, that listens to a real piano and writes down what you play.",
                      notices=[ANDROIDX, KOTLIN]),
     "novaloc": dict(name="NovaLoc", version="1.0", package="com.novaloc.app",
