@@ -84,7 +84,7 @@ APPS = {
     "novacell": dict(name="NovaCell", version="2.1", package="com.signalmapper.app",
                      summary="Records your network type, signal strength and serving tower as you travel, and paints them on a map.",
                      notices=[ANDROIDX, KOTLIN, PLAY, OSM]),
-    "novachat": dict(name="NovaChat", version="1.1", package="com.example.blechat",
+    "novachat": dict(name="NovaChat", version="1.2", package="com.example.blechat",
                      summary="Offline, end-to-end encrypted family chat over Bluetooth and Wi-Fi Direct, relayed phone to phone.",
                      notices=[ANDROIDX, KOTLIN, PLAY]),
     "novakeys": dict(name="NovaKeys", version="1.1.0", package="com.novakeys.piano",
@@ -275,7 +275,43 @@ def from_project(project: Path, app_id: str) -> Path:
                 copy_tree(project / mdir / t, stage / mdir / t)
     if (project / "README.md").is_file():
         copy_file(project / "README.md", stage / "README.md")
+
+    vnames = [re.search(r'versionName\s*=\s*"([^"]+)"', (stage / m.lstrip(":").replace(":", "/") / "build.gradle.kts")
+                        .read_text(encoding="utf-8")) for m in modules
+              if (stage / m.lstrip(":").replace(":", "/") / "build.gradle.kts").is_file()]
+    vnames = [v.group(1) for v in vnames if v]
+    assert APPS[app_id]["version"] in vnames, f"APPS says {APPS[app_id]['version']} but the project builds {vnames}"
+
+    bundle_kit(project, stage)
     return finish(app_id, stage)
+
+
+KIT_DIR = "novacore-kit"
+
+
+def bundle_kit(project: Path, stage: Path):
+    """Some apps (NovaChat) compile NovaCoreHub's design kit straight from a NovaCoreHub checkout next to them
+    (`novacore.kit=` in gradle.properties). The archive has to build on its own, so it carries a copy of the kit and
+    points the property at it."""
+    props = stage / "gradle.properties"
+    if not props.is_file():
+        return
+    text = props.read_bytes().decode("utf-8")  # bytes: keep the file's own line endings
+    m = re.search(r"(?m)^novacore\.kit=([^\r\n]*?)\s*$", text)
+    if not m:
+        return
+    kit = (project / m.group(1)).resolve()
+    if not (kit / "com/novacore/hub/core").is_dir():
+        sys.exit(f"!! novacore.kit points at {kit}, which has no com/novacore/hub/core")
+    copy_tree(kit, stage / KIT_DIR)
+    nl = "\r\n" if "\r\n" in text else "\n"
+    public = (f"# NovaCore's design kit (NovaDesign.kt, NovaKit.kt, HubChrome.kt), shared by every NovaCore app.{nl}"
+              f"# A copy is included in {KIT_DIR}/. Relative to this folder.{nl}"
+              f"novacore.kit={KIT_DIR}")
+    # Replace the property and the comment lines right above it.
+    text = re.sub(r"(?m)(^#[^\n]*\n)*^novacore\.kit=[^\r\n]*", lambda _: public, text, count=1)
+    props.write_bytes(text.encode("utf-8"))
+    print(f"  bundled the design kit into {KIT_DIR}/")
 
 
 def from_hub(hub: Path, app_id: str) -> Path:
