@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NovaCore · Apps and source code</title>
-<meta name="description" content="NovaCore: small apps that make the invisible visible. Live lightning, satellites and their re-entries, solar eclipses, the night sky, mobile coverage, offline chat and a piano that listens. Free Android APKs, and every app's source code under the MIT licence.">
+<meta name="description" content="NovaCore: small apps that make the invisible visible. New: NovaFire, a live map of the fires around you and the aircraft fighting them, with alerts when a water bomber takes off nearby. Also live lightning, satellites and their re-entries, solar eclipses, the night sky, mobile coverage, offline chat and a piano that listens. Free Android APKs, and every app's source code under the MIT licence.">
 <meta name="theme-color" content="#03070D">
-<meta property="og:title" content="NovaCore · Apps and source code">
-<meta property="og:description" content="Small apps that make the invisible visible. Free Android APKs, with their source code.">
+<meta property="og:title" content="NovaFire · see the fire, and who's fighting it · NovaCore">
+<meta property="og:description" content="New from NovaCore: a free live fire map for Android. Fires from NASA satellites and fire agencies, every aircraft nearby, the fire service picked out, and an alert when one takes off near you.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.luk45.com/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -165,6 +165,39 @@ section.block{padding:48px 0 72px}
 .copy{font:600 11px/1 var(--sans);color:var(--cyan);background:none;border:0;padding:4px 0 0;cursor:pointer;display:block}
 .copy:hover{text-decoration:underline}
 
+/* ───────── the flagship: NovaFire, across the row, with a screenshot ─────────
+   Amber only as a wash, hairlines, dots and text (mk2): the orb stays the page's one glow. */
+.announce{display:inline-flex;align-items:center;gap:9px;margin:0 auto 20px;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.07);color:var(--text);font:500 14px/1.2 var(--sans);
+  transition:border-color var(--short),background var(--short)}
+.announce:hover{border-color:var(--amber);background:rgba(255,181,71,.12)}
+.announce b{color:var(--amber);font-weight:600}
+.announce .arrow{color:var(--amber)}
+.app.flagship{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:28px 36px;align-items:start;
+  padding:26px 28px 24px;border-color:rgba(255,181,71,.38);
+  background:linear-gradient(180deg,rgba(255,181,71,.075),rgba(255,181,71,0) 300px),linear-gradient(180deg,rgba(11,34,58,.45),rgba(5,13,23,0) 220px),rgba(5,13,23,.9)}
+.app.flagship:hover{border-color:rgba(255,181,71,.6)}
+.flag-body{display:flex;flex-direction:column;min-width:0;height:100%}
+.flagship .logo{width:72px;height:72px;border-radius:18px}
+.flagship h3{font-size:26px}
+.flagship .lead::before{background:var(--amber)}
+.flag-pitch{font:300 clamp(28px,3.6vw,42px)/1.1 var(--sans);letter-spacing:-.015em;color:var(--white);margin:20px 0 0;text-wrap:balance}
+.flag-pitch em{font-style:normal;color:var(--amber)}
+.flagship .desc{font-size:15px;color:var(--text2);max-width:40em}
+.flagship .feats{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 22px;margin-top:18px}
+.flag-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 0;border:1px solid var(--line);border-radius:16px;background:rgba(2,11,20,.55)}
+.flag-stat{padding:12px 14px 14px;min-width:0}
+.flag-stat + .flag-stat{border-left:1px solid var(--line)}
+.flag-stat .label{color:var(--dim)}
+.flag-stat .val{font:300 22px/1.15 var(--sans);color:var(--text);margin:8px 0 4px}
+.flag-stat p{margin:0;font-size:12px;line-height:1.45;color:var(--dim)}
+.flagship .actions .btn.primary{flex:1 1 auto}
+.flag-shot{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone{width:100%;max-width:300px;padding:7px;border-radius:30px;border:1px solid var(--line-bright);background:var(--well)}
+.phone img{display:block;width:100%;height:auto;border-radius:23px}
+.flag-shot figcaption{font:11px/1.4 var(--mono);color:var(--dim);text-align:center}
+.flag-shot figcaption .dot{display:inline-block;vertical-align:1px;margin-right:6px}
+
 /* the last tile, across the row: points new people to the install steps */
 .app.help{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px 20px;background:rgba(5,13,23,.6);border-style:dashed}
 .app.help .help-text{flex:1 1 300px}
@@ -256,12 +289,20 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
   .bar-end{display:none}
   .foot-cols{grid-template-columns:1fr 1fr}
   .foot-brand{grid-column:1/-1}
+  .app.flagship{grid-template-columns:1fr;padding:22px 20px 20px}
+  .phone{max-width:260px}
+  .flag-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flag-stat:nth-child(3){border-left:0}
+  .flag-stat:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
   .topbar .status{display:none}
   .hero{padding-bottom:64px}
   section.block{padding:36px 0 56px}
   .app{padding:18px 16px 16px}
+  .app.flagship{padding:18px 16px 16px}
+  .flagship .logo{width:60px;height:60px;border-radius:15px}
+  .flagship h3{font-size:22px}
   .tags{display:none}
   .row{grid-template-columns:44px minmax(0,1fr)}
   .row .btn{grid-column:1/-1;margin-top:10px}
@@ -354,6 +395,13 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
   </symbol>
 
   <!-- apps -->
+  <symbol id="i-novafire" viewBox="16 16 76 76">
+    <rect width="108" height="108" fill="url(#lbg)"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="9"/>
+    <circle cx="54" cy="54" r="23.5" fill="none" stroke="#14E3FF" stroke-width="2.6"/>
+    <path fill="#C4F4FF" d="M54,42.5c0,0 -9.5,7.6 -9.5,15.2c0,5.4 4.2,9.3 9.5,9.3s9.5,-3.9 9.5,-9.3c0,-3.3 -1.7,-6.4 -3.6,-8.6c-0.3,2.6 -1.7,4.6 -3.6,5.2c0.6,-4.6 -0.9,-8.7 -2.3,-11.8z"/>
+  </symbol>
+
   <symbol id="i-novastrike" viewBox="16 16 76 76">
     <rect width="108" height="108" fill="url(#lbg)"/>
     <circle cx="54" cy="54" r="31" fill="none" stroke="#14E3FF" stroke-opacity=".2" stroke-width="1.6"/>
@@ -458,7 +506,7 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-core" width="24" height="24"/></svg>
       <div>
         <div class="wordmark">N O V A C O R E</div>
-        <div class="status"><span class="dot"></span>ready · 8 apps · open source</div>
+        <div class="status"><span class="dot"></span>ready · 9 apps · open source</div>
       </div>
     </a>
     <nav class="seg" aria-label="Categories">
@@ -479,7 +527,7 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
       <li><a class="chapter" href="#android">
         <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#c-android" width="100" height="100"/></svg></span>
         <span class="ch-name">Android apps</span>
-        <span class="ch-note">8 apps</span>
+        <span class="ch-note">9 apps</span>
       </a></li>
       <li><a class="chapter" href="#windows">
         <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#c-windows" width="100" height="100"/></svg></span>
@@ -489,7 +537,7 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
       <li><a class="chapter" href="#source">
         <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#c-source" width="100" height="100"/></svg></span>
         <span class="ch-name">Source code</span>
-        <span class="ch-note">8 projects</span>
+        <span class="ch-note">9 projects</span>
       </a></li>
     </ul>
   </nav>
@@ -532,13 +580,15 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
     </svg></div>
 
     <p class="hero-mark" aria-label="NovaCore">N O V A C O R E</p>
+    <a class="announce" href="#novafire"><span class="dot amber"></span><span><b>New flagship:</b> NovaFire, the live fire map</span><span class="arrow" aria-hidden="true">→</span></a>
     <h1>Small apps that make the <em>invisible</em> visible.</h1>
-    <p class="sub">Thunder you can see coming, satellites on their way down, the next eclipse and where to watch it, the satellites behind your GPS, the night sky through your phone, your signal on a map, chat with no signal at all, and a piano that listens. Free, no ads, no accounts, and every line of code open to read.</p>
+    <p class="sub">Wildfires and the aircraft fighting them, thunder you can see coming, satellites on their way down, the next eclipse and where to watch it, the satellites behind your GPS, the night sky through your phone, your signal on a map, chat with no signal at all, and a piano that listens. Free, no ads, no accounts, and every line of code open to read.</p>
     <div class="cta">
-      <a class="btn primary" href="#android">Get the Android apps</a>
+      <a class="btn primary" href="#novafire">Get NovaFire</a>
+      <a class="btn secondary" href="#android">All Android apps</a>
       <a class="btn quiet" href="#source">Read the source</a>
     </div>
-    <div class="status"><span class="dot"></span>8 android apps · source under mit · updated 10 dec 2026</div>
+    <div class="status"><span class="dot"></span>9 android apps · source under mit · updated 11 dec 2026</div>
   </section>
 
   <!-- ───────── Android ───────── -->
@@ -546,11 +596,55 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
     <div class="wrap">
       <header class="head reveal">
         <p class="section">Android apps</p>
-        <h2>Eight instruments for your phone.</h2>
+        <h2>Nine instruments for your phone.</h2>
         <p class="intro">Each one does a single thing well and explains what it shows in plain words. Tap <b>Download APK</b> on your phone, or open <b>Details</b> for the package name, permissions, checksum and source code.</p>
       </header>
 
       <div class="apps">
+
+        <article class="app flagship reveal" id="novafire">
+          <div class="flag-body">
+            <div class="app-head">
+              <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novafire" width="100" height="100"/></svg></span>
+              <div><h3>NovaFire</h3><div class="meta">v1.0 · <span data-size-for="apk/novafire-1.0.apk">1.9 MB</span> · android 8+ · free</div></div>
+              <div class="tags"><span class="tag amber">Flagship</span><span class="tag">New</span><span class="tag">Live</span></div>
+            </div>
+            <p class="lead">The live fire map, with the aircraft fighting it</p>
+            <p class="flag-pitch">See the fire, and <em>who's fighting it.</em></p>
+            <p class="desc">NovaFire puts every fire burning around you on one dark, readable map, with the ground it covers, and every aircraft in the sky nearby. It picks out the water bombers and fire helicopters among them, explains why, and tells you the moment one takes off near you, even with the app closed.</p>
+            <ul class="feats">
+              <li>Fires worldwide from NASA's satellites, grouped into the areas they cover, plus official fire perimeters from agencies in NSW, Victoria and the USA</li>
+              <li>Every aircraft nearby, live, gliding smoothly between reports, with its type, operator, flight time, trail and a photo</li>
+              <li>Picks out the fire service with a model that weighs operator, callsign, registration, type and how it flies, and shows you every reason</li>
+              <li>Alerts when a fire aircraft takes off or flies in within your alert distance, without a background service or an always-on notification</li>
+              <li>Smoke near the ground and the air quality where you are, live weather-satellite pictures, and the fire stations around you</li>
+              <li>Every age is honest: how old each aircraft position, satellite pass and agency update really is, measured on the source's own clock</li>
+            </ul>
+            <div class="flag-stats" role="list">
+              <div class="flag-stat" role="listitem"><div class="label">Fires</div><div class="val">Worldwide</div><p>NASA satellites and fire agencies</p></div>
+              <div class="flag-stat" role="listitem"><div class="label">Aircraft</div><div class="val">Live</div><p>a fresh position every few seconds</p></div>
+              <div class="flag-stat" role="listitem"><div class="label">Alerts</div><div class="val">40 km</div><p>by default; set your own distance</p></div>
+              <div class="flag-stat" role="listitem"><div class="label">Cost</div><div class="val">Free</div><p>no account, no ads, no tracking</p></div>
+            </div>
+            <div class="actions">
+              <a class="btn primary" href="apk/novafire-1.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download NovaFire</a>
+              <button class="btn quiet" type="button" aria-expanded="false" aria-controls="spec-novafire">Details</button>
+            </div>
+            <dl class="specs" id="spec-novafire" hidden>
+              <dt>Package</dt><dd>com.supernova.firetracker</dd>
+              <dt>Version</dt><dd><b>1.0</b> · build 1 · first release</dd>
+              <dt>Needs</dt><dd>android 8.0+ · location (or pin a spot on the map instead) · internet · notifications (for alerts)</dd>
+              <dt>Data</dt><dd>aircraft from adsb.fi and adsb.lol · fire detections from NASA FIRMS · fire areas from NSW RFS, VicEmergency and NIFC · satellite pictures from NASA GIBS · smoke from Open-Meteo (CAMS) · fire stations and map © OpenStreetMap contributors · aircraft photos from Planespotters.net and Wikimedia Commons</dd>
+              <dt>Privacy</dt><dd>no account, analytics or ads · your position is rounded to 150 m before it's sent to ask what's around you · backups off · HTTPS only</dd>
+              <dt>SHA-256</dt><dd><span class="hash" data-for="apk/novafire-1.0.apk">ee1bdb916bc568d27d6405a894b5605b349ef6e15c61c172c8041927e093bc82</span><button class="copy" type="button">Copy</button></dd>
+              <dt>Source</dt><dd><a class="link" href="#src-novafire">Kotlin project · MIT</a></dd>
+            </dl>
+          </div>
+          <figure class="flag-shot">
+            <div class="phone"><img src="img/novafire-map.webp" width="600" height="1291" loading="lazy" alt="NovaFire on a phone: a dark map of Los Angeles with fire detections in red, aircraft overhead, the 40 km alert ring, and readouts for fire aircraft, the nearest fire, aircraft tracked and the air quality."></div>
+            <figcaption><span class="dot amber"></span>live over Los Angeles</figcaption>
+          </figure>
+        </article>
 
         <article class="app reveal" id="novastrike">
           <div class="app-head">
@@ -809,8 +903,17 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
       </header>
 
       <div class="panel list reveal">
-        <p class="card-head">All eight Android apps, ready to open in Android Studio</p>
+        <p class="card-head">All nine Android apps, ready to open in Android Studio</p>
         <ul class="rows">
+          <li class="row" id="src-novafire">
+            <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novafire" width="100" height="100"/></svg></span>
+            <div>
+              <div class="row-title">NovaFire<span class="ver">1.0</span></div>
+              <div class="row-line">Kotlin · Jetpack Compose · osmdroid · <span data-size-for="source/novafire-1.0-source.zip">660 KB</span></div>
+              <div class="row-hash"><span>sha-256</span><span class="hash" data-for="source/novafire-1.0-source.zip">ac0df94fc1facc13f5efd32729429d5d7df1cbb1e0ad5ebd8d4ebcaf30a11e74</span><button class="copy" type="button">Copy</button></div>
+            </div>
+            <a class="btn secondary small" href="source/novafire-1.0-source.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" width="24" height="24"/></svg>Download .zip</a>
+          </li>
           <li class="row" id="src-novastrike">
             <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-novastrike" width="100" height="100"/></svg></span>
             <div>
@@ -970,7 +1073,7 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
       </div>
       <nav class="foot-col" aria-label="Android apps">
         <p class="label">Android</p>
-        <a href="#novastrike">NovaStrike</a><a href="#novasat">NovaSat</a><a href="#novasol">NovaSol</a><a href="#novaloc">NovaLoc</a>
+        <a href="#novafire">NovaFire</a><a href="#novastrike">NovaStrike</a><a href="#novasat">NovaSat</a><a href="#novasol">NovaSol</a><a href="#novaloc">NovaLoc</a>
         <a href="#novascope">NovaScope</a><a href="#novacell">NovaCell</a><a href="#novachat">NovaChat</a><a href="#novakeys">NovaKeys</a>
       </nav>
       <nav class="foot-col" aria-label="Windows apps">
@@ -985,7 +1088,7 @@ footer{border-top:1px solid var(--grid);padding:36px 0 calc(32px + env(safe-area
         <a href="#verify">Checking a download</a>
       </nav>
     </div>
-    <p class="credits">Data by <a href="https://www.blitzortung.org/">Blitzortung.org</a> · <a href="https://celestrak.org/">CelesTrak</a> · <a href="https://eclipse.gsfc.nasa.gov/">NASA GSFC</a> · <a href="https://open-meteo.com/">Open-Meteo.com</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Esri · <a href="https://project-osrm.org/">OSRM</a> · <a href="https://djlorenz.github.io/astronomy/lp/">D. Lorenz</a> · HYG · Stellarium</p>
+    <p class="credits">Data by NASA FIRMS · NASA GIBS · adsb.fi · adsb.lol · NSW RFS · VicEmergency · NIFC · OurAirports · Planespotters.net · Wikimedia Commons · <a href="https://www.blitzortung.org/">Blitzortung.org</a> · <a href="https://celestrak.org/">CelesTrak</a> · <a href="https://eclipse.gsfc.nasa.gov/">NASA GSFC</a> · <a href="https://open-meteo.com/">Open-Meteo.com</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Esri · <a href="https://project-osrm.org/">OSRM</a> · <a href="https://djlorenz.github.io/astronomy/lp/">D. Lorenz</a> · HYG · Stellarium</p>
     <div class="fine">
       <span>Copyright © 2026 NovaCore.</span>
       <span>Source code under the MIT licence · data and maps belong to their providers.</span>

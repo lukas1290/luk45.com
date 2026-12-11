@@ -21,3 +21,5 @@ email	*	*tools/release-allowlist.txt*
 email	*@nasa.gov	*/src/test/resources/SE*.html*
 # NovaScope 1.0 is published as a preview (debug) build, and the page says so. Pinned: a new NovaScope APK is checked again.
 debuggable	android:debuggable=true	*apk/novascope-1.0.apk	sha256=db1eee3d8c452bb464f8f85c925979e20bd2dd6f91a8bf593d8edf10419a60f9
+# NovaFire's own release key: the certificate names only the app (CN=NovaFire, O=NovaFire)
+signer	CN=NovaFire, O=NovaFire	*apk/novafire-*.apk

@@ -79,8 +79,24 @@ METEO = "Weather: Open-Meteo.com (CC BY 4.0), loaded at run time."
 NASA_ECL = "Eclipse elements and paths: NASA GSFC eclipse predictions by Fred Espenak (eclipse.gsfc.nasa.gov), loaded at run time."
 OSRM = "Drive times: the public OSRM demo server (project-osrm.org), loaded at run time; fair use, at most one request a second."
 LORENZ = "Light pollution atlas: David Lorenz (djlorenz.github.io/astronomy/lp), loaded at run time."
+OSMDROID = "osmdroid (osmdroid contributors): Apache License 2.0, fetched by Gradle, not included."
+OURAIRPORTS = "`airports.bin`: airports and heliports from OurAirports (ourairports.com), public domain."
+ADSB = "Aircraft positions: adsb.fi and adsb.lol open data (ODbL), loaded at run time."
+FIRMS = "Satellite fire detections: NASA FIRMS (VIIRS NOAA-20), loaded at run time."
+AGENCIES = "Official fire areas: NSW Rural Fire Service, VicEmergency (Emergency Management Victoria) and NIFC WFIGS (USA), loaded at run time under each agency's terms."
+GIBS = "Satellite imagery: NASA GIBS (Global Imagery Browse Services), loaded at run time."
+CAMS = "Smoke: Open-Meteo.com air-quality API (CC BY 4.0), with data from the Copernicus Atmosphere Monitoring Service, loaded at run time."
+OVERPASS = "Fire stations: © OpenStreetMap contributors (ODbL), via the Overpass API (overpass-api.de), loaded at run time."
+OPENFREEMAP = "Runways and helipads: OpenFreeMap vector tiles (OpenMapTiles schema), © OpenStreetMap contributors (ODbL), loaded at run time."
+PHOTOS = "Aircraft photos: Planespotters.net and Wikimedia Commons, each shown with its photographer's credit and licence, loaded at run time."
 
 APPS = {
+    "novafire": dict(name="NovaFire", version="1.0", package="com.supernova.firetracker",
+                     summary="A live fire map: the fires burning around you, every aircraft overhead, the fire service picked out among them, and an alert when one takes off near you.",
+                     notices=[ANDROIDX, KOTLIN, OKHTTP, OSMDROID, OURAIRPORTS, ADSB, FIRMS, AGENCIES, GIBS, CAMS, OVERPASS,
+                              OPENFREEMAP, PHOTOS, OSM],
+                     # a saved agency feed that no test reads: real fire perimeters, nothing to publish it for
+                     leave_out=["app/src/test/resources/rfs_sample.json"]),
     "novacell": dict(name="NovaCell", version="2.1", package="com.signalmapper.app",
                      summary="Records your network type, signal strength and serving tower as you travel, and paints them on a map.",
                      notices=[ANDROIDX, KOTLIN, PLAY, OSM]),
@@ -219,6 +235,9 @@ def notice(app: dict) -> str:
 
 def finish(app_id: str, stage: Path) -> Path:
     app = APPS[app_id]
+    for rel in app.get("leave_out", []):  # files of the project that are not published (each says why in APPS)
+        (stage / rel).unlink(missing_ok=True)
+        print(f"  left out: {rel}")
     (stage / "LICENSE").write_text(LICENSE, encoding="utf-8", newline="\n")
     (stage / "NOTICE.md").write_text(notice(app), encoding="utf-8", newline="\n")
     (stage / ".gitignore").write_text(GITIGNORE, encoding="utf-8", newline="\n")
