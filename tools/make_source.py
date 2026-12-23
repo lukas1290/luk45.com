@@ -78,12 +78,11 @@ BLITZ = "Lightning data: Blitzortung.org, loaded at run time; for private, non-c
 METEO = "Weather: Open-Meteo.com (CC BY 4.0), loaded at run time."
 NASA_ECL = "Eclipse elements and paths: NASA GSFC eclipse predictions by Fred Espenak (eclipse.gsfc.nasa.gov), loaded at run time."
 OSRM = "Drive times: the public OSRM demo server (project-osrm.org), loaded at run time; fair use, at most one request a second."
-LORENZ = "Light pollution atlas: David Lorenz (djlorenz.github.io/astronomy/lp), loaded at run time."
 OSMDROID = "osmdroid (osmdroid contributors): Apache License 2.0, fetched by Gradle, not included."
 OURAIRPORTS = "`airports.bin`: airports and heliports from OurAirports (ourairports.com), public domain."
 ADSB = "Aircraft positions: adsb.fi and adsb.lol open data (ODbL), loaded at run time."
 FIRMS = "Satellite fire detections: NASA FIRMS (VIIRS NOAA-20), loaded at run time."
-AGENCIES = "Official fire areas: NSW Rural Fire Service, VicEmergency (Emergency Management Victoria) and NIFC WFIGS (USA), loaded at run time under each agency's terms."
+AGENCIES = "Official fire areas: © State of New South Wales (NSW Rural Fire Service), CC BY 4.0, and NIFC WFIGS (USA, public domain), loaded at run time."
 GIBS = "Satellite imagery: NASA GIBS (Global Imagery Browse Services), loaded at run time."
 CAMS = "Smoke: Open-Meteo.com air-quality API (CC BY 4.0), with data from the Copernicus Atmosphere Monitoring Service, loaded at run time."
 OVERPASS = "Fire stations: © OpenStreetMap contributors (ODbL), via the Overpass API (overpass-api.de), loaded at run time."
@@ -91,13 +90,13 @@ OPENFREEMAP = "Runways and helipads: OpenFreeMap vector tiles (OpenMapTiles sche
 PHOTOS = "Aircraft photos: Planespotters.net and Wikimedia Commons, each shown with its photographer's credit and licence, loaded at run time."
 
 APPS = {
-    "novafire": dict(name="NovaFire", version="1.0", package="com.supernova.firetracker",
+    "novafire": dict(name="NovaFire", version="1.0.1", package="com.supernova.firetracker",
                      summary="A live fire map: the fires burning around you, every aircraft overhead, the fire service picked out among them, and an alert when one takes off near you.",
                      notices=[ANDROIDX, KOTLIN, OKHTTP, OSMDROID, OURAIRPORTS, ADSB, FIRMS, AGENCIES, GIBS, CAMS, OVERPASS,
                               OPENFREEMAP, PHOTOS, OSM],
                      # a saved agency feed that no test reads: real fire perimeters, nothing to publish it for
                      leave_out=["app/src/test/resources/rfs_sample.json"]),
-    "novacell": dict(name="NovaCell", version="2.1", package="com.signalmapper.app",
+    "novacell": dict(name="NovaCell", version="2.1.1", package="com.signalmapper.app",
                      summary="Records your network type, signal strength and serving tower as you travel, and paints them on a map.",
                      notices=[ANDROIDX, KOTLIN, PLAY, OSM]),
     "novachat": dict(name="NovaChat", version="1.4", package="com.example.blechat",
@@ -118,9 +117,9 @@ APPS = {
     "novasat": dict(name="NovaSat", version="2.0", package="com.novasat.app", hub_module="novasat",
                     summary="Every catalogued satellite on a 3D globe, with physics-based re-entry forecasts computed on the phone.",
                     notices=[ANDROIDX, KOTLIN, THREE, SATJS, D3, TOPO, ATLAS, EARTH, CELES, MSIS, EGM]),
-    "novasol": dict(name="NovaSol", version="1.0", package="com.supernova.eclipse", hub_module="novasol",
+    "novasol": dict(name="NovaSol", version="1.1", package="com.supernova.eclipse", hub_module="novasol",
                     summary="Every solar eclipse from 1950 to 2100, the path of totality on a map, a live countdown and the best spots near you.",
-                    notices=[ANDROIDX, KOTLIN, OKHTTP, NASA_ECL, METEO, OSRM, LORENZ, ESRI]),
+                    notices=[ANDROIDX, KOTLIN, OKHTTP, NASA_ECL, METEO, OSRM, OSM]),
 }
 
 GITIGNORE = """# Gradle and Android Studio
