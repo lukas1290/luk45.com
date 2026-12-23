@@ -87,10 +87,10 @@ GIBS = "Satellite imagery: NASA GIBS (Global Imagery Browse Services), loaded at
 CAMS = "Smoke: Open-Meteo.com air-quality API (CC BY 4.0), with data from the Copernicus Atmosphere Monitoring Service, loaded at run time."
 OVERPASS = "Fire stations: © OpenStreetMap contributors (ODbL), via the Overpass API (overpass-api.de), loaded at run time."
 OPENFREEMAP = "Runways and helipads: OpenFreeMap vector tiles (OpenMapTiles schema), © OpenStreetMap contributors (ODbL), loaded at run time."
-PHOTOS = "Aircraft photos: Planespotters.net and Wikimedia Commons, each shown with its photographer's credit and licence, loaded at run time."
+PHOTOS = "Aircraft photos: Planespotters.net thumbnails (© the photographer, linked to the photo's page, as Planespotters' terms allow) and Wikimedia Commons (with author and licence), loaded at run time."
 
 APPS = {
-    "novafire": dict(name="NovaFire", version="1.0.1", package="com.supernova.firetracker",
+    "novafire": dict(name="NovaFire", version="1.0.2", package="com.supernova.firetracker",
                      summary="A live fire map: the fires burning around you, every aircraft overhead, the fire service picked out among them, and an alert when one takes off near you.",
                      notices=[ANDROIDX, KOTLIN, OKHTTP, OSMDROID, OURAIRPORTS, ADSB, FIRMS, AGENCIES, GIBS, CAMS, OVERPASS,
                               OPENFREEMAP, PHOTOS, OSM],
