@@ -80,9 +80,9 @@ NASA_ECL = "Eclipse elements and paths: NASA GSFC eclipse predictions by Fred Es
 OSRM = "Drive times: the public OSRM demo server (project-osrm.org), loaded at run time; fair use, at most one request a second."
 OSMDROID = "osmdroid (osmdroid contributors): Apache License 2.0, fetched by Gradle, not included."
 OURAIRPORTS = "`airports.bin`: airports and heliports from OurAirports (ourairports.com), public domain."
-ADSB = "Aircraft positions: adsb.fi and adsb.lol open data (ODbL), loaded at run time."
+ADSB = "Aircraft positions: adsb.fi open data (cited and linked, as adsb.fi asks) and adsb.lol, which contains information from adsb.lol made available under the Open Database License (ODbL) 1.0; both loaded at run time."
 FIRMS = "Satellite fire detections: NASA FIRMS (VIIRS NOAA-20), loaded at run time."
-AGENCIES = "Official fire areas: © State of New South Wales (NSW Rural Fire Service), CC BY 4.0, and NIFC WFIGS (USA, public domain), loaded at run time."
+AGENCIES = "Official fire areas: © State of New South Wales (NSW Rural Fire Service). For current information go to www.rfs.nsw.gov.au. (CC BY 4.0); and NIFC WFIGS (USA, public domain); loaded at run time."
 GIBS = "Satellite imagery: NASA GIBS (Global Imagery Browse Services), loaded at run time."
 CAMS = "Smoke: Open-Meteo.com air-quality API (CC BY 4.0), with data from the Copernicus Atmosphere Monitoring Service, loaded at run time."
 OVERPASS = "Fire stations: © OpenStreetMap contributors (ODbL), via the Overpass API (overpass-api.de), loaded at run time."
@@ -90,7 +90,7 @@ OPENFREEMAP = "Runways and helipads: OpenFreeMap vector tiles (OpenMapTiles sche
 PHOTOS = "Aircraft photos: Planespotters.net thumbnails (© the photographer, linked to the photo's page, as Planespotters' terms allow) and Wikimedia Commons (with author and licence), loaded at run time."
 
 APPS = {
-    "novafire": dict(name="NovaFire", version="1.0.2", package="com.supernova.firetracker",
+    "novafire": dict(name="NovaFire", version="1.0.3", package="com.supernova.firetracker",
                      summary="A live fire map: the fires burning around you, every aircraft overhead, the fire service picked out among them, and an alert when one takes off near you.",
                      notices=[ANDROIDX, KOTLIN, OKHTTP, OSMDROID, OURAIRPORTS, ADSB, FIRMS, AGENCIES, GIBS, CAMS, OVERPASS,
                               OPENFREEMAP, PHOTOS, OSM],
