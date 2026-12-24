@@ -99,7 +99,7 @@ APPS = {
     "novacell": dict(name="NovaCell", version="2.1.1", package="com.signalmapper.app",
                      summary="Records your network type, signal strength and serving tower as you travel, and paints them on a map.",
                      notices=[ANDROIDX, KOTLIN, PLAY, OSM]),
-    "novachat": dict(name="NovaChat", version="1.5", package="com.example.blechat",
+    "novachat": dict(name="NovaChat", version="1.5.1", package="com.example.blechat",
                      summary="Offline, end-to-end encrypted family chat over Bluetooth and Wi-Fi Direct, relayed phone to phone, with photos, files and games.",
                      notices=[ANDROIDX, KOTLIN, PLAY]),
     "novakeys": dict(name="NovaKeys", version="1.1.0", package="com.novakeys.piano",
